@@ -17,7 +17,7 @@ SC.characters = [
     sources: ["Völuspá", "Hávamál", "Grímnismál", "Gylfaginning", "Ynglinga saga"],
     bio: "Borr ile jötunn kadın Bestla'nın oğlu; kardeşleri Vili ve Vé ile birlikte ilk varlık Ymir'i öldürüp dünyayı onun bedeninden kurar. Bilgelik uğruna bir gözünü Mímisbrunnr'a rehin bırakır, rünleri elde etmek için kendi mızrağıyla yaralanıp Yggdrasil'de dokuz gece asılı kalır (Hávamál 138–139). Valhǫll'de einherjar'ı toplar ve Ragnarök'te Fenrir tarafından yutulur.",
     analysis: "Odin, Kıta Germenlerinin *Wōdanaz* (Anglo-Sakson Woden, Eski Yüksek Almanca Wuotan) figürünün İskandinav biçimidir. Tacitus'un 'Mercurius' diye andığı tanrı muhtemelen odur. Snorri'nin Ynglinga saga'sında Odin'i Asya'dan gelmiş tarihsel bir kral gibi anlatması, Hristiyan dönem yazarlarına özgü euhemerist bir yorumdur; tarihsel bir kişiye işaret etmez.",
-    links: [{ t: "lib", id: "edda", sec: "havamal" }, { t: "tree", id: "cosmo", node: "odin" }, { t: "event", id: "creation" }, { t: "event", id: "ragnarok" }, { t: "text", id: "havamal" }, { t: "realm", id: "asgard" }]
+    links: [{ t: "lib", id: "heimskringla", sec: "ynglinga-2" }, { t: "lib", id: "edda", sec: "havamal" }, { t: "tree", id: "cosmo", node: "odin" }, { t: "event", id: "creation" }, { t: "event", id: "ragnarok" }, { t: "text", id: "havamal" }, { t: "realm", id: "asgard" }]
   },
   {
     id: "thor", group: "myth", name: "Thor", on: "Þórr", cat: "Æsir", status: "Tanrı",
@@ -76,7 +76,7 @@ SC.characters = [
     sources: ["Skírnismál", "Lokasenna", "Gylfaginning", "Ynglinga saga"],
     bio: "Güneş, yağmur ve bereketin efendisi. Hlíðskjálf'tan dev kızı Gerðr'i görüp âşık olur; uşağı Skírnir onu ikna etsin diye kendi kendine savaşan kılıcını verir. Bu yüzden Ragnarök'te Surtr'un karşısına silahsız çıkar ve düşer. Cüceler ona katlanabilen gemi Skíðblaðnir'i ve altın kıllı yaban domuzu Gullinborsti'yi yapmıştır.",
     analysis: "Bremenli Adam (1070'ler), Uppsala tapınağındaki üç heykelden birinin büyük fallusuyla Fricco (Freyr) olduğunu yazar. İsveç'in Yngling hanedanı soyunu Yngvi-Freyr'e bağlar; bu, kraliyet meşruiyetinin bir tanrıdan türetilmesinin tipik bir örneğidir.",
-    links: [{ t: "lib", id: "edda", sec: "skirnismal" }, { t: "tree", id: "cosmo", node: "freyr" }, { t: "event", id: "ragnarok" }]
+    links: [{ t: "lib", id: "heimskringla", sec: "ynglinga-12" }, { t: "lib", id: "edda", sec: "skirnismal" }, { t: "tree", id: "cosmo", node: "freyr" }, { t: "event", id: "ragnarok" }]
   },
   {
     id: "njordr", group: "myth", name: "Njörðr", on: "Njǫrðr", cat: "Vanir", status: "Tanrı",
@@ -254,7 +254,7 @@ SC.characters = [
     sources: ["Reginsmál", "Skáldskaparmál 39–40", "Vǫlsunga saga 14"],
     bio: "Turna balığı kılığında bir şelalede yaşayan cüce. Loki, Ótr'un ölümü için ödenecek kan bedeli uğruna onu yakalar ve tüm altınını alır; Andvari son yüzüğünü de vermek zorunda kalınca, yüzüğe sahip olacak herkese ölüm lanetini okur. Bu lanet Fáfnir, Reginn, Sigurðr ve Völsung-Niflung soyunu yok eder.",
     analysis: "Völsung döngüsü mitoloji ile kahramanlık efsanesi arasında köprüdür ve Alman Nibelungenlied ile ortak bir kökten gelir. Lanetli altın motifi, Wagner'in Der Ring des Nibelungen'ine ve Tolkien'e uzanan bir mirastır.",
-    links: [{ t: "text", id: "egils" }]
+    links: [{ t: "lib", id: "volsunga", sec: "14" }, { t: "text", id: "egils" }]
   },
 
   // ───────────── TARİHSEL & EFSANEVİ KRALLAR ─────────────
@@ -364,7 +364,7 @@ SC.characters = [
     sources: ["Heimskringla, Hálfdanar saga svarta", "Ynglingatal", "Ágrip", "Fagrskinna"],
     bio: "Guðrøðr veiðikonungr'un oğlu; Vestfold'dan başlayarak Doğu Norveç'te krallığını genişletir. Snorri'ye göre karısı Ragnhildr, kökleri tüm Norveç'i kaplayan dev bir ağaç rüyası görür — oğulları Harald'ın Norveç'i birleştireceğinin kehaneti. Buzu kırılan Randsfjord'da boğulur; bedeni dört parçaya bölünüp bereket getirsin diye dört bölgede gömülür.",
     analysis: "Bedenin bereket için bölünerek gömülmesi, kralın kutsal (sakral krallık) rolüne dair eski bir inancın kalıntısı olabilir. Halfdan'ın varlığı muhtemel, ancak hayat hikâyesinin ayrıntıları büyük ölçüde 13. yüzyıl edebi yapısıdır.",
-    links: [{ t: "tree", id: "royal", node: "halfdans" }]
+    links: [{ t: "lib", id: "heimskringla", sec: "halfdan-1" }, { t: "tree", id: "royal", node: "halfdans" }]
   },
   {
     id: "harald_ha", group: "hist", name: "Güzel Saçlı Harald", on: "Haraldr hárfagri", cat: "Tarihsel / yarı-efsanevi kral", status: "Norveç'in ilk kralı",
@@ -377,7 +377,7 @@ SC.characters = [
     sources: ["Heimskringla, Haralds saga ins hárfagra", "Haraldskvæði / Hrafnsmál (Þorbjǫrn hornklofi)", "Ágrip", "Egils saga", "Landnámabók"],
     bio: "Snorri'ye göre Hordalandlı Gyða, tüm Norveç'e sahip olmayan bir kralla evlenmeyeceğini söyleyince Harald, ülkenin tamamını ele geçirene kadar saçını kesmeyip taramayacağına yemin eder. On yıllık savaşların doruğu Hafrsfjord Deniz Savaşı'dır. Zaferden sonra Rǫgnvaldr Mœrajarl saçını keser ve lakabı Lúfa'dan Hárfagri'ye döner. Pek çok oğlu arasında Eiríkr blóðøx ve Hákon góði vardır.",
     analysis: "Harald'ın varlığı kabul edilir; ancak tüm Norveç'i birleştirdiği fikri, sonraki Norveç krallarının meşruiyet ihtiyacından doğmuş olabilir. Gerçek gücü büyük olasılıkla batı kıyısıyla sınırlıydı. Sagalara göre ondan kaçan soylular İzlanda'nın iskânını (874–930) hızlandırmıştır; bu anlatı da İzlandalıların bağımsızlık kimliğini besleyen bir kurucu efsanedir.",
-    links: [{ t: "lib", id: "egils" }, { t: "tree", id: "royal", node: "haraldh" }, { t: "battle", id: "hafrsfjord872" }, { t: "text", id: "heimskringla" }, { t: "map", id: "hafrsfjord" }]
+    links: [{ t: "lib", id: "heimskringla", sec: "harald-4" }, { t: "lib", id: "egils" }, { t: "tree", id: "royal", node: "haraldh" }, { t: "battle", id: "hafrsfjord872" }, { t: "text", id: "heimskringla" }, { t: "map", id: "hafrsfjord" }]
   },
   {
     id: "eirik_bl", group: "hist", name: "Kanlı Balta Erik", on: "Eiríkr blóðøx", cat: "Tarihsel kral", status: "Norveç ve Northumbria kralı",

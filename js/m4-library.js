@@ -62,10 +62,9 @@
     const [q, setQ] = useState("");
     const [hits, setHits] = useState(null);
     const [hl, setHl] = useState(null);
-    const [locked, setLocked] = useState(null);
     const top = useRef(null);
 
-    useEffect(() => { if (focus && focus.t === "lib") { const m = SC.library.find((w) => w.id === focus.id); if (m) { setLocked(null); setWid(m.id); setSid(focus.sec || m.sections[0].id); } } }, [focus]);
+    useEffect(() => { if (focus && focus.t === "lib") { const m = SC.library.find((w) => w.id === focus.id); if (m) { setWid(m.id); setSid(focus.sec || m.sections[0].id); } } }, [focus]);
     useEffect(() => {
       let live = true; setErr(null); setHits(null);
       if (CACHE[wid]) { setData(CACHE[wid]); return; }
@@ -78,7 +77,7 @@
     const secIdx = meta.sections.findIndex((s) => s.id === sid);
     const sec = data && data.id === wid ? data.sections.find((s) => s.id === sid) || data.sections[0] : null;
     const go = (i) => { const s = meta.sections[i]; if (s) { setSid(s.id); setHl(null); setTimeout(() => top.current && top.current.scrollIntoView({ behavior: "smooth", block: "start" }), 30); } };
-    const pickWork = (id) => { const m = SC.library.find((w) => w.id === id); setLocked(null); setWid(id); setSid(m.sections[0].id); setQ(""); setHits(null); };
+    const pickWork = (id) => { const m = SC.library.find((w) => w.id === id); setWid(id); setSid(m.sections[0].id); setQ(""); setHits(null); };
     const toggle = (c) => setCols(cols.includes(c) ? (cols.length > 1 ? cols.filter((x) => x !== c) : cols) : ["on", "en", "tr"].filter((x) => x === c || cols.includes(x)));
     const search = (e) => {
       e.preventDefault(); if (!sec || q.trim().length < 2) { setHits(null); return; }
@@ -92,36 +91,21 @@
     };
     const jump = (h) => { setSid(h.sid); setHl(h.k); setTimeout(() => { const el = document.getElementById("seg-" + h.k); el && el.scrollIntoView({ behavior: "smooth", block: "center" }); }, 80); };
     const totals = (w) => { const n = w.sections.reduce((a, s) => a + s.n, 0), t = w.sections.reduce((a, s) => a + s.tr, 0); return { n, t }; };
-    const groups = meta.kind === "verse" ? [...new Set(meta.sections.map((s) => s.g))] : [null];
+    const groups = meta.sections.some((s) => s.g) ? [...new Set(meta.sections.map((s) => s.g))] : [null];
     const tt = totals(meta);
 
     return html`<div className="grid lg:grid-cols-[280px_minmax(0,1fr)] gap-5">
       <nav className="space-y-2">
         <div className="text-[12px] text-parch/55 px-1">Eserler</div>
-        ${SC.library.map((w) => { const t = totals(w); return html`<button key=${w.id} onClick=${() => pickWork(w.id)} className=${"w-full text-left rounded-lg border px-3 py-2.5 " + (w.id === wid && !locked ? "border-gold bg-gold/10" : "border-white/10 hover:border-gold/40")}>
+        ${SC.library.map((w) => { const t = totals(w); return html`<button key=${w.id} onClick=${() => pickWork(w.id)} className=${"w-full text-left rounded-lg border px-3 py-2.5 " + (w.id === wid ? "border-gold bg-gold/10" : "border-white/10 hover:border-gold/40")}>
           <div className="font-serif italic text-lg text-parch leading-tight">${w.title}</div>
           <div className="text-[12px] text-parch/55">${w.on}</div>
           <div className="mt-1.5 h-1.5 rounded-full bg-white/10 overflow-hidden"><div className="h-full bg-gold" style=${{ width: Math.max(1, (t.t / t.n) * 100) + "%" }}></div></div>
           <div className="text-[11px] text-parch/50 mt-0.5">${t.n.toLocaleString("tr-TR")} parça · Türkçe ${t.t.toLocaleString("tr-TR")}</div>
         </button>`; })}
-        <div className="text-[12px] text-parch/55 px-1 pt-3">Telifli çeviriler (eklenmedi)</div>
-        ${SC.libraryLocked.map((w) => html`<button key=${w.id} onClick=${() => setLocked(w)} className=${"w-full text-left rounded-lg border border-dashed px-3 py-2 " + (locked && locked.id === w.id ? "border-blood bg-blood/10" : "border-white/15 hover:border-blood/50")}>
-          <div className="flex items-center gap-1.5 text-parch/80"><${Icon} n="Lock" s=${13} /> <span className="font-serif italic">${w.title}</span></div>
-        </button>`)}
       </nav>
 
-      ${locked ? html`<div className="parch p-6 self-start">
-          <div className="text-[12px] text-blood font-semibold flex items-center gap-1"><${Icon} n="Lock" s=${14} /> Telif nedeniyle metin eklenmedi</div>
-          <h3 className="font-display text-3xl text-ink mt-1">${locked.title}</h3>
-          <div className="font-serif italic text-xl text-ink/70">${locked.on}</div>
-          <dl className="mt-4 space-y-3 text-ink/90">
-            <div><dt className="text-[13px] text-ink/55">Yüklenen baskı</dt><dd>${locked.src}</dd></div>
-            <div><dt className="text-[13px] text-ink/55">Durum</dt><dd>${locked.why}</dd></div>
-            <div><dt className="text-[13px] text-ink/55">Önerilen kaynak</dt><dd>${locked.alt}</dd></div>
-          </dl>
-          <p className="text-[14px] text-ink/65 mt-4">Kamu malı bir baskının PDF'i yüklenirse bu eser de aynı üç sütunlu düzende eklenebilir.</p>
-        </div>`
-      : html`<div ref=${top} className="min-w-0 scroll-mt-28">
+      ${html`<div ref=${top} className="min-w-0 scroll-mt-28">
         <header className="mb-4">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h3 className="font-display text-3xl text-gold">${meta.title}</h3>
