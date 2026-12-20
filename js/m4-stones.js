@@ -177,7 +177,7 @@
           <p className="text-parch/80 mt-2 max-w-3xl">${T.note}</p>
           ${T.id === "egils" && html`<div className="mt-2 flex flex-wrap gap-2"><${XLink} l=${{ t: "char", id: "eirik_bl" }} /><${XLink} l=${{ t: "lib", id: "egils" }} /></div>`}
           ${(T.id === "havamal" || T.id === "voluspa") && html`<div className="mt-2"><${XLink} l=${{ t: "lib", id: "edda", sec: T.id }} /></div>`}
-          ${T.id === "stamford_text" && html`<div className="mt-2 flex flex-wrap gap-2"><${XLink} l=${{ t: "char", id: "harald_hr" }} /><${XLink} l=${{ t: "battle", id: "stamford1066" }} /></div>`}
+          ${T.id === "stamford_text" && html`<div className="mt-2 flex flex-wrap gap-2"><${XLink} l=${{ t: "char", id: "harald_hr" }} /><${XLink} l=${{ t: "battle", id: "stamford1066" }} /><${XLink} l=${{ t: "lib", id: "heimskringla", sec: "hardrada2-94" }} /></div>`}
           ${T.id === "heimskringla" && html`<div className="mt-2 flex flex-wrap gap-2"><${XLink} l=${{ t: "char", id: "harald_ha" }} /><${XLink} l=${{ t: "battle", id: "hafrsfjord872" }} /><${XLink} l=${{ t: "lib", id: "heimskringla", sec: "harald-4" }} /></div>`}
         </div>
         <div className="space-y-5">

@@ -27,7 +27,7 @@ npx tailwindcss@3.4.17 -c tailwind.config.js -i src/input.css -o app.css --minif
 - **Grettis saga** — William Morris & Eiríkr Magnússon (1900), kamu malı.
 - **Laxdæla saga** — Muriel A. C. Press (1880/1899), kamu malı.
 - **Njáls saga** — George Webbe Dasent (1861), Norrœna baskısı, kamu malı (OCR ile çıkarılmıştır).
-- **Heimskringla, 1. cilt** — Samuel Laing (1844), Rasmus B. Anderson'ın gözden geçirdiği 2. baskı (1889), kamu malı.
+- **Heimskringla** (16 kral sagasının tamamı) — Samuel Laing (1844), Project Gutenberg dijital baskısı (#598), kamu malı.
 - **Vǫlsunga saga** — William Morris & Eiríkr Magnússon (1888), Norrœna baskısı (1905), kamu malı.
 - **Hervarar saga ok Heiðreks, Hrómundar saga, Nornagests þáttr, Sǫrla þáttr** — Nora Kershaw, *Stories and Ballads of the Far Past* (Cambridge, 1921). 1929 öncesi yayımlandığı için ABD'de kamu malıdır; çevirmen 1972'de öldüğünden Birleşik Krallık ve AB'de 2042 sonuna kadar telif koruması altındadır.
 - Türkçe çeviriler ve diğer tüm içerik Skaldic Codex için hazırlanmıştır.

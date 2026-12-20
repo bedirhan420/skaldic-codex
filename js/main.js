@@ -8,7 +8,7 @@
     { id: "karakterler", l: "Karakter Kodeksi", s: "Kodeks", i: "Users", C: M.Characters, d: "Æsir, Vanir, jötnar ve cücelerle tarihsel krallar; kenningler, kaynaklar ve interaktif soyağaçları.", rune: "ᚴ" },
     { id: "savaslar", l: "Olaylar & Savaşlar", s: "Savaşlar", i: "Swords", C: M.Battles, d: "Ymir'den Ragnarök'e Edda kronolojisi ve Lindisfarne'den Stamford Köprüsü'ne taktik simülatör.", rune: "ᛏ" },
     { id: "haritalar", l: "Kartografya", s: "Haritalar", i: "Map", C: M.Maps, d: "Yağma rotaları, Vareg yolları, Kuzey Atlantik keşifleri ve Yggdrasil'in dokuz diyarı.", rune: "ᛘ" },
-    { id: "runtaslari", l: "Taşlar & Yazmalar", s: "Yazıtlar", i: "Gem", C: M.Stones, d: "Jelling, Rök, Karlevi ve Ayasofya yazıtları; seçme el yazmaları ve Şiirsel Edda, Heimskringla, Vǫlsunga ile İzlanda ve efsanevi sagalarını üç dilde sunan kütüphane.", rune: "ᚱ" },
+    { id: "runtaslari", l: "Taşlar & Yazmalar", s: "Yazıtlar", i: "Gem", C: M.Stones, d: "Jelling, Rök, Karlevi ve Ayasofya yazıtları; seçme el yazmaları ve Şiirsel Edda, Heimskringla'nın tamamı, Vǫlsunga ile İzlanda ve efsanevi sagalarını üç dilde sunan kütüphane.", rune: "ᚱ" },
     { id: "akademi", l: "Futhark & Akademi", s: "Akademi", i: "GraduationCap", C: M.Academy, d: "Rün dönüştürücü, rün şiirleri, dört seviyeli Eski Norsça müfredatı ve kenning atölyesi.", rune: "ᚠ" }
   ];
   const MOD_OF = { char: "karakterler", tree: "karakterler", event: "savaslar", battle: "savaslar", map: "haritalar", realm: "haritalar", stone: "runtaslari", text: "runtaslari", lib: "runtaslari", rune: "akademi" };

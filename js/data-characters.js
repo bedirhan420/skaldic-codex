@@ -377,7 +377,7 @@ SC.characters = [
     sources: ["Heimskringla, Haralds saga ins hárfagra", "Haraldskvæði / Hrafnsmál (Þorbjǫrn hornklofi)", "Ágrip", "Egils saga", "Landnámabók"],
     bio: "Snorri'ye göre Hordalandlı Gyða, tüm Norveç'e sahip olmayan bir kralla evlenmeyeceğini söyleyince Harald, ülkenin tamamını ele geçirene kadar saçını kesmeyip taramayacağına yemin eder. On yıllık savaşların doruğu Hafrsfjord Deniz Savaşı'dır. Zaferden sonra Rǫgnvaldr Mœrajarl saçını keser ve lakabı Lúfa'dan Hárfagri'ye döner. Pek çok oğlu arasında Eiríkr blóðøx ve Hákon góði vardır.",
     analysis: "Harald'ın varlığı kabul edilir; ancak tüm Norveç'i birleştirdiği fikri, sonraki Norveç krallarının meşruiyet ihtiyacından doğmuş olabilir. Gerçek gücü büyük olasılıkla batı kıyısıyla sınırlıydı. Sagalara göre ondan kaçan soylular İzlanda'nın iskânını (874–930) hızlandırmıştır; bu anlatı da İzlandalıların bağımsızlık kimliğini besleyen bir kurucu efsanedir.",
-    links: [{ t: "lib", id: "heimskringla", sec: "harald-4" }, { t: "lib", id: "egils" }, { t: "tree", id: "royal", node: "haraldh" }, { t: "battle", id: "hafrsfjord872" }, { t: "text", id: "heimskringla" }, { t: "map", id: "hafrsfjord" }]
+    links: [{ t: "lib", id: "heimskringla", sec: "harald-19" }, { t: "lib", id: "heimskringla", sec: "harald-4" }, { t: "lib", id: "egils" }, { t: "tree", id: "royal", node: "haraldh" }, { t: "battle", id: "hafrsfjord872" }, { t: "text", id: "heimskringla" }, { t: "map", id: "hafrsfjord" }]
   },
   {
     id: "eirik_bl", group: "hist", name: "Kanlı Balta Erik", on: "Eiríkr blóðøx", cat: "Tarihsel kral", status: "Norveç ve Northumbria kralı",
@@ -397,7 +397,7 @@ SC.characters = [
     sources: ["Heimskringla, Óláfs saga Tryggvasonar", "Anglo-Sakson Kroniği 991–994", "Oddr Snorrason", "Adam of Bremen"],
     bio: "Güzel Saçlı Harald'ın torununun oğlu. Çocukluğu Novgorod'da Vladimir'in sarayında geçer. 991'de Maldon Savaşı'nı kazanan Viking ordusunun önderlerindendir; 994'te Andover'da vaftiz edilir. Norveç'e dönüp kral olur ve ülkeyi zorla Hristiyanlaştırır; İzlanda'yı da 1000 yılında Hristiyanlığı kabule zorlar. Svolder'de Sveinn ile İsveç kralı Óláfr'a yenilince gemisi Ormr inn langi'den denize atlar.",
     analysis: "Sonraki rahip yazarlar onu Norveç'in havarisi olarak yüceltir; ancak hayatının Rusya ve Wendland dönemleri büyük ölçüde hagiografik ve masalsıdır. Maldon şiirinde Olaf adı geçmez, ancak Kronik'in A nüshası onu 991 ordusuyla ilişkilendirir.",
-    links: [{ t: "tree", id: "royal", node: "olaft" }, { t: "map", id: "novgorod" }]
+    links: [{ t: "lib", id: "heimskringla", sec: "olaft3-120" }, { t: "tree", id: "royal", node: "olaft" }, { t: "map", id: "novgorod" }]
   },
   {
     id: "harald_hr", group: "hist", name: "Harald Hardrada", on: "Haraldr harðráði Sigurðarson", cat: "Tarihsel kral", status: "Norveç kralı, Vareg Muhafızı",
@@ -410,7 +410,7 @@ SC.characters = [
     sources: ["Heimskringla, Haralds saga Sigurðarsonar", "Kekaumenos, Strategikon", "Anglo-Sakson Kroniği 1066", "Morkinskinna", "Adam of Bremen"],
     bio: "15 yaşında Stiklestad'da (1030) üvey kardeşi Aziz Olaf'ın yanında savaşır, yaralı kaçar. Kiev'de Yaroslav'ın hizmetine, ardından Konstantinopolis'te Vareg Muhafızı'na girer; Sicilya'da, Bulgaristan'da ve Kudüs'te savaşır, servet biriktirir. 1046'da Norveç tahtını paylaşır, 1047'de tek kral olur. 1066'da İngiliz tahtını talep ederek Northumbria'ya çıkar; 25 Eylül'de Stamford Köprüsü'nde boğazına isabet eden okla ölür.",
     analysis: "Bizans generali Kekaumenos, 'Araltes' adlı bir Varangyalının imparatora sadakatle hizmet ettiğini ve 'spatharokandidatos' unvanı aldığını yazar — bir İskandinav kralına dair nadir bağımsız dış kaynak. Onun ölümü genellikle Viking Çağı'nın sembolik sonu kabul edilir.",
-    links: [{ t: "tree", id: "royal", node: "haraldhr" }, { t: "battle", id: "stamford1066" }, { t: "map", id: "miklagardr" }, { t: "text", id: "stamford_text" }, { t: "stone", id: "halfdan" }]
+    links: [{ t: "lib", id: "heimskringla", sec: "hardrada2-94" }, { t: "lib", id: "heimskringla", sec: "hardrada1-2" }, { t: "tree", id: "royal", node: "haraldhr" }, { t: "battle", id: "stamford1066" }, { t: "map", id: "miklagardr" }, { t: "text", id: "stamford_text" }, { t: "stone", id: "halfdan" }]
   },
   {
     id: "guthrum", group: "hist", name: "Guthrum", on: "Guðormr / Æthelstan", cat: "Tarihsel kral", status: "Doğu Anglia kralı",
@@ -440,6 +440,6 @@ SC.characters = [
     sources: ["Grœnlendinga saga", "Eiríks saga rauða", "Adam of Bremen, Gesta IV.39 (Vinland adı)"],
     bio: "Kızıl Erik'in oğlu. Grœnlendinga saga'ya göre Bjarni Herjólfsson'un gördüğü kıyıları keşfetmek için y. 1000'de yola çıkar: kayalık Helluland'ı, ormanlık Markland'ı ve üzüm bulunan Vínland'ı adlandırır. Orada bir kış geçirir (Leifsbúðir). Eiríks saga'ya göre ise Norveç'ten dönerken rotadan sapıp bu toprakları tesadüfen bulur ve Grönland'a Hristiyanlığı getirir; 'Talihli' lakabı batık gemicileri kurtarmasından gelir.",
     analysis: "Helge ve Anne Stine Ingstad'ın 1960'ta Newfoundland'deki L'Anse aux Meadows'ta bulduğu İskandinav yerleşimi saga anlatılarını arkeolojik olarak doğrular. 2021'de yayımlanan bir çalışma, 993'teki bir güneş fırtınası izinden yararlanarak buradaki ahşapların 1021'de kesildiğini kesin olarak tarihlendirmiştir.",
-    links: [{ t: "map", id: "vinland" }]
+    links: [{ t: "lib", id: "heimskringla", sec: "olaft3-93" }, { t: "map", id: "vinland" }]
   }
 ];
