@@ -1,4 +1,4 @@
-// Skaldic Codex — Taktik savaş / yağma simülasyonu verisi
+// Skaldic Codex — Savaş künyeleri ve tarihsel değerlendirmeler
 window.SC = window.SC || {};
 
 SC.units = {

@@ -6,7 +6,7 @@
 
   const MODS = [
     { id: "karakterler", l: "Karakter Kodeksi", s: "Kodeks", i: "Users", C: M.Characters, d: "Æsir, Vanir, jötnar ve cücelerle tarihsel krallar; kenningler, kaynaklar ve interaktif soyağaçları.", rune: "ᚴ" },
-    { id: "savaslar", l: "Olaylar & Savaşlar", s: "Savaşlar", i: "Swords", C: M.Battles, d: "Ymir'den Ragnarök'e Edda kronolojisi ve Lindisfarne'den Stamford Köprüsü'ne taktik simülatör.", rune: "ᛏ" },
+    { id: "savaslar", l: "Olaylar & Savaşlar", s: "Savaşlar", i: "Swords", C: M.Battles, d: "Ymir'den Ragnarök'e Edda kronolojisi ve Lindisfarne'den Stamford Köprüsü'ne harita üzerinde animasyonlu savaş anlatımları.", rune: "ᛏ" },
     { id: "haritalar", l: "Kartografya", s: "Haritalar", i: "Map", C: M.Maps, d: "Yağma rotaları, Vareg yolları, Kuzey Atlantik keşifleri ve Yggdrasil'in dokuz diyarı.", rune: "ᛘ" },
     { id: "runtaslari", l: "Taşlar & Yazmalar", s: "Yazıtlar", i: "Gem", C: M.Stones, d: "Jelling, Rök, Karlevi ve Ayasofya yazıtları; seçme el yazmaları ve Şiirsel Edda, Heimskringla'nın tamamı, Vǫlsunga ile İzlanda ve efsanevi sagalarını üç dilde sunan kütüphane.", rune: "ᚱ" },
     { id: "akademi", l: "Futhark & Akademi", s: "Akademi", i: "GraduationCap", C: M.Academy, d: "Rün dönüştürücü, rün şiirleri, dört seviyeli Eski Norsça müfredatı ve kenning atölyesi.", rune: "ᚠ" }
@@ -39,14 +39,14 @@
         <span className="hidden lg:flex items-center gap-3 text-[12px] text-parch/65">
           <span title="Dersler"><${Icon} n="GraduationCap" s=${14} /> ${s.nL}/4</span>
           <span title="Çözülen taşlar"><${Icon} n="Gem" s=${14} /> ${s.nStones}/${SC.stones.length}</span>
-          <span title="Simülasyonlar"><${Icon} n="Swords" s=${14} /> ${s.nS}/${SC.battles.length}</span>
+          <span title="İzlenen savaşlar"><${Icon} n="Swords" s=${14} /> ${s.nS}/${SC.battles.length}</span>
         </span>
         <${Icon} n=${open ? "ChevronUp" : "ChevronDown"} s=${16} c="text-parch/60" />
       </button>
       ${open && html`<div className="max-w-[1320px] mx-auto px-3 sm:px-5 pb-3 grid sm:grid-cols-2 lg:grid-cols-5 gap-x-6 gap-y-1.5">
         ${item("GraduationCap", "Akademi seviyeleri", s.nL, 4)}
         ${item("Gem", "Çözülen runik taşlar", s.nStones, SC.stones.length)}
-        ${item("Swords", "Tamamlanan simülasyonlar", s.nS, SC.battles.length)}
+        ${item("Swords", "İzlenen savaş animasyonları", s.nS, SC.battles.length)}
         ${item("Users", "İncelenen figürler", s.nC, SC.characters.length)}
         ${item("Feather", "Bulunan kenningler", s.nK, s.totK)}
         ${item("Library", "Kütüphanede açılan bölümler", Object.keys(p.lib || {}).length, SC.library.reduce((a, w) => a + w.sections.length, 0))}
@@ -80,14 +80,14 @@
         <div>
           <div className="font-rune text-gold/80 text-xl tracking-[.3em]">ᛋᚴᛅᛚᛏᛁᚴ ᚴᚢᛏᛁᛋ</div>
           <h1 className="font-display text-[44px] sm:text-[56px] leading-[1.02] text-parch mt-1">Kuzey'in sesleri, tek bir kodekste</h1>
-          <p className="text-parch/80 text-[18px] mt-4 max-w-xl">İskandinav mitolojisi, Viking krallıkları, taktik savaş simülasyonları, tarihsel ve kozmolojik haritalar, runik taşlar ile el yazmaları ve Eski Norsça akademisi — birbirine çapraz referanslarla bağlı beş modül.</p>
+          <p className="text-parch/80 text-[18px] mt-4 max-w-xl">İskandinav mitolojisi, Viking krallıkları, animasyonlu savaş haritaları, tarihsel ve kozmolojik haritalar, runik taşlar ile el yazmaları ve Eski Norsça akademisi — birbirine çapraz referanslarla bağlı beş modül.</p>
           <blockquote className="mt-5 border-l-2 border-gold/60 pl-4 max-w-xl">
             <p className="font-serif italic text-2xl text-parch">Deyr fé, deyja frændr, deyr sjalfr it sama; en orðstírr deyr aldregi hveim er sér góðan getr.</p>
             <p className="text-parch/70 mt-1 text-[15px]">Sürü ölür, akrabalar ölür, kişinin kendisi de öyle ölür; ama şan asla ölmez, kendine iyi ad kazananın. — <button className="underline decoration-dotted hover:text-gold" onClick=${() => go({ t: "text", id: "havamal" })}>Hávamál 76</button></p>
           </blockquote>
           <div className="flex flex-wrap gap-2 mt-6">
             <button className="btn-gold" onClick=${() => go({ t: "char", id: "odin" })}><${Icon} n="BookOpen" s=${18} /> Kodeksi aç</button>
-            <button className="btn-ghost" onClick=${() => go({ t: "battle", id: "stamford1066" })}><${Icon} n="Swords" s=${18} /> Stamford 1066'yı oyna</button>
+            <button className="btn-ghost" onClick=${() => go({ t: "battle", id: "stamford1066" })}><${Icon} n="Swords" s=${18} /> Stamford 1066'yı izle</button>
           </div>
         </div>
         <div className="max-w-[420px] mx-auto w-full"><${Emblem} /></div>
@@ -103,7 +103,7 @@
       <section className="parch p-5 sm:p-6 mt-6 grid md:grid-cols-[minmax(0,1fr)_auto] gap-4 items-center">
         <div>
           <div className="font-display text-2xl text-ink">Skald yolculuğun: <span className="font-serif italic text-blood">${s.rank[1]}</span> <span className="text-ink/60 text-lg">(${s.rank[2]})</span></div>
-          <p className="text-ink/80 mt-1">Akademi seviyelerini geçtikçe, runik taşların tüm satırlarını çözdükçe, simülasyonları bitirdikçe ve kenning defterini doldurdukça rütben yükselir.</p>
+          <p className="text-ink/80 mt-1">Akademi seviyelerini geçtikçe, runik taşların tüm satırlarını çözdükçe, savaş animasyonlarını sonuna kadar izledikçe ve kenning defterini doldurdukça rütben yükselir.</p>
         </div>
         <div className="flex gap-4 text-center">
           ${[["Seviye", s.nL + "/4"], ["Taş", s.nStones + "/" + SC.stones.length], ["Savaş", s.nS + "/" + SC.battles.length], ["Kenning", s.nK + "/" + s.totK]].map(([a, b]) => html`<div key=${a}><div className="font-display text-3xl text-blood">${b}</div><div className="text-[13px] text-ink/60">${a}</div></div>`)}
@@ -151,7 +151,7 @@
       <footer className="border-t border-gold/15 mt-10">
         <div className="max-w-[1320px] mx-auto px-3 sm:px-5 py-6 text-[13px] text-parch/55 grid md:grid-cols-2 gap-3">
           <p>Birincil kaynaklar: Şiirsel Edda (Codex Regius), Snorri Sturluson'un Nesir Edda'sı ve Heimskringla'sı, Anglo-Sakson Kroniği, Annales Bertiniani, İzlanda sagaları ve Samnordisk runtextdatabas imzalı runik yazıtlar (DR, Ög, Öl).</p>
-          <p className="md:text-right">Eski Norsça normalize yazımla verilmiştir. Simülasyon sayıları kaynaklara dayalı tahminlerdir. <span className="font-rune text-gold/70">ᚼᛅᛁᛚ᛫ᚢᛁᛋ</span></p>
+          <p className="md:text-right">Eski Norsça normalize yazımla verilmiştir. Savaş animasyonlarındaki sayılar kaynaklara dayalı tahminlerdir. <span className="font-rune text-gold/70">ᚼᛅᛁᛚ᛫ᚢᛁᛋ</span></p>
         </div>
       </footer>
     <//><//>`;

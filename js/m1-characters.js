@@ -14,7 +14,7 @@
     useEffect(() => { if (c) mark("chars", c.id); }, [c && c.id]);
     if (!c) return html`<div className="parch p-6 text-ink/80">
       <div className="font-display text-xl text-ink mb-2">Bir figür seç</div>
-      <p>Soldaki kartlardan birine tıkla. Her kartta Eski Norsça ad, unvanlar, kenningler, birincil kaynaklar ve tarihsel gerçeklik analizi yer alır. Çapraz bağlantılar seni soyağacına, savaş simülasyonuna, runik taşa ya da el yazmasına götürür.</p>
+      <p>Soldaki kartlardan birine tıkla. Her kartta Eski Norsça ad, unvanlar, kenningler, birincil kaynaklar ve tarihsel gerçeklik analizi yer alır. Çapraz bağlantılar seni soyağacına, savaş animasyonuna, runik taşa ya da el yazmasına götürür.</p>
     </div>`;
     return html`<article className="parch p-5 sm:p-6" id="char-detail">
       <div className="flex items-start justify-between gap-3">

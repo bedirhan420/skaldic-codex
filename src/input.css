@@ -71,3 +71,26 @@
   .band:hover rect { fill-opacity: .8; }
   .no-scrollbar { scrollbar-width: none; } .no-scrollbar::-webkit-scrollbar { display: none; }
 }
+
+/* ── Animasyonlu savaş oynatıcısı ── */
+@layer components {
+  .scen { @apply shrink-0 flex flex-col items-start gap-0.5 rounded-md border border-gold/25 bg-white/[.03] px-3 py-2 text-left text-parch/80 hover:border-gold/60 transition; min-width: 150px; }
+  .scen-on { @apply border-gold bg-gold/15 text-parch; }
+  .filmcap { position: absolute; left: 16px; bottom: 14px; max-width: min(560px, 62%); padding: 12px 16px; border-radius: 8px; background: rgba(13,15,18,.82); border-left: 3px solid #C59B27; box-shadow: 0 8px 24px rgba(0,0,0,.5); transition: opacity .3s; pointer-events: none; }
+  .film:fullscreen { display: flex; flex-direction: column; justify-content: center; }
+  .film:fullscreen svg { max-height: calc(100vh - 90px); }
+  .filmrange { -webkit-appearance: none; appearance: none; height: 5px; border-radius: 4px; background: rgba(244,239,230,.2); accent-color: #C59B27; cursor: pointer; }
+  .filmrange::-webkit-slider-thumb { -webkit-appearance: none; width: 15px; height: 15px; border-radius: 50%; background: #C59B27; border: 2px solid #111317; }
+  .filmrange::-moz-range-thumb { width: 15px; height: 15px; border-radius: 50%; background: #C59B27; border: 2px solid #111317; }
+}
+.fl-sea { font-family: "Cormorant Garamond", serif; font-style: italic; fill: #2d4f5c; letter-spacing: .12em; }
+.fl-place { font-family: "Cinzel", serif; font-weight: 600; fill: #2b2116; paint-order: stroke; stroke: #e8dcba; stroke-width: 3px; stroke-linejoin: round; }
+.fl-land { font-family: "Cinzel", serif; fill: #6a5535; letter-spacing: .25em; opacity: .7; }
+.fl-small { font-family: "Inter", sans-serif; fill: #3d3122; paint-order: stroke; stroke: #e8dcba; stroke-width: 3px; stroke-linejoin: round; }
+.fl-unit { font-family: "Inter", sans-serif; font-weight: 600; fill: #fff; paint-order: stroke; stroke: #111317; stroke-width: 3.5px; stroke-linejoin: round; }
+.fl-callout { font-family: "Inter", sans-serif; font-size: 13px; font-weight: 600; fill: #F4EFE6; }
+.fl-legend { font-family: "Inter", sans-serif; font-size: 14px; font-weight: 600; fill: #F4EFE6; paint-order: stroke; stroke: #111317; stroke-width: 3px; }
+.fl-date { font-family: "Cinzel", serif; font-size: 22px; font-weight: 700; fill: #E3C46B; paint-order: stroke; stroke: #111317; stroke-width: 4px; }
+.fl-title { font-family: "Cinzel", serif; font-size: 46px; font-weight: 700; fill: #F4EFE6; letter-spacing: .04em; }
+.fl-sub { font-family: "Cormorant Garamond", serif; font-size: 24px; fill: #E3C46B; }
+.fl-note { font-family: "Inter", sans-serif; font-size: 13px; fill: rgba(244,239,230,.6); letter-spacing: .1em; }
