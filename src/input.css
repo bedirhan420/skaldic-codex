@@ -97,3 +97,6 @@
 .fl-myth { font-family: "Cinzel", serif; font-weight: 600; fill: #F4EFE6; paint-order: stroke; stroke: #111317; stroke-width: 4px; stroke-linejoin: round; letter-spacing: .08em; }
 .fl-mythsmall { font-family: "Inter", sans-serif; fill: #e9dfc9; paint-order: stroke; stroke: #111317; stroke-width: 3px; stroke-linejoin: round; }
 .fl-glyph { font-family: "Cinzel", "Noto Sans Runic", serif; font-weight: 700; fill: #F4EFE6; paint-order: stroke; stroke: rgba(0,0,0,.35); stroke-width: 1.5px; }
+.st-say { font-family: "Inter", sans-serif; font-size: 14px; font-weight: 600; fill: #1a1410; }
+.filmcap-top { top: 12px; bottom: auto; max-width: min(520px, 55%); padding: 8px 12px; }
+.filmcap-top p { font-size: 13.5px; }

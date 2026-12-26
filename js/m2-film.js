@@ -305,7 +305,8 @@
     };
     const fullscreen = async () => { try { if (document.fullscreenElement) await document.exitFullscreen(); else await box.current.requestFullscreen(); } catch (_) {} };
 
-    const F = frame(C, t), sc = F.sc, cam = F.cam, now = t;
+    const ST = C.kind === "stage";
+    const F = ST ? SC.Stage.frame(C, t) : frame(C, t), sc = F.sc, cam = F.cam, now = t;
     const S = (p) => [CX + (p[0] - cam.x) * cam.k, CY + (p[1] - cam.y) * cam.k];
     const z = sc.layer === "strat" ? 1 : clamp(0.62 + 0.3 * cam.k, 0.8, 1.55);
     const prevSc = F.i > 0 ? C.scenes[F.i - 1] : null;
@@ -336,24 +337,25 @@
     return html`<div>
       <div ref=${box} tabIndex="0" onKeyDown=${onKey} className="film rounded-lg overflow-hidden bg-black outline-none focus-visible:ring-2 ring-gold">
         <div className="relative">
-          <svg viewBox=${`0 0 ${SW} ${SH}`} className="block w-full h-auto select-none" role="img" aria-label=${C.film.title + " animasyonlu harita"} onClick=${toggle}>
+          <svg viewBox=${`0 0 ${SW} ${SH}`} className="block w-full h-auto select-none" role="img" aria-label=${C.film.title + (ST ? " animasyonu" : " animasyonlu harita")} onClick=${toggle}>
             <defs>
               <radialGradient id="vig" cx="50%" cy="50%" r="72%"><stop offset="60%" stopColor="#000" stopOpacity="0" /><stop offset="100%" stopColor="#000" stopOpacity=".55" /></radialGradient>
               <pattern id="grain" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".6" fill="#000" opacity=".08" /><circle cx="4" cy="3.5" r=".5" fill="#fff" opacity=".06" /></pattern>
               <clipPath id="stage"><rect width=${SW} height=${SH} /></clipPath>
             </defs>
             <g clipPath="url(#stage)">
-              ${mapFor(sc.layer, cam)}
-              ${cross > 0 ? html`<g opacity=${cross}>${mapFor(prevSc.layer, prevSc.cam)}</g>` : null}
+              ${ST ? SC.Stage.draw(C, t) : mapFor(sc.layer, cam)}
+              ${!ST && cross > 0 ? html`<g opacity=${cross}>${mapFor(prevSc.layer, prevSc.cam)}</g>` : null}
               <rect width=${SW} height=${SH} fill="url(#grain)" />
               ${tints}
-              <g opacity=${1 - cross}>
+              ${ST ? null : html`<g opacity=${1 - cross}>
                 ${sc.arrows.map((a, k) => arrowEl(a, fac(a.f), clamp((F.u - a.t0) / Math.max(0.01, a.t1 - a.t0)), S, "a" + k, z))}
                 ${F.units.map((uu) => { const [X, Y] = S([uu.x, uu.y]); return unitGlyph(uu.def, fac(uu.def.f), { X, Y, s: uu.s, dir: uu.dir, op: uu.op }, z, uu.id, showLab); })}
                 ${sc.fx.map((f, k) => fxEl(f, (F.u - f.t0) * sc.dur, now, S, "f" + k, z))}
-              </g>
+              </g>`}
               <${Weather} kind=${wNow || wPrev} now=${now} op=${wNow ? (wPrev === wNow ? 1 : qT) : wPrev ? 1 - qT : 0} />
               <rect width=${SW} height=${SH} fill="url(#vig)" pointerEvents="none" />
+              ${ST ? (() => { const el = F.u * sc.dur, d = F.i > 0 && el < 0.45 ? 1 - el / 0.45 : F.i < C.scenes.length - 1 && el > sc.dur - 0.3 ? (el - (sc.dur - 0.3)) / 0.3 : 0; return d > 0 ? html`<rect width=${SW} height=${SH} fill="#000" opacity=${d} pointerEvents="none" />` : null; })() : null}
               <g transform="translate(18,24)" opacity=".95">
                 ${Object.entries(C.film.factions).filter(([, f]) => f.leg !== false).map(([k, f], j) => html`<g key=${k} transform=${`translate(0,${j * 22})`}><rect width="16" height="12" y="-10" rx="2" fill=${f.c} stroke=${shade(f.c, 0.55)} /><text x="24" className="fl-legend">${f.n}</text></g>`)}
               </g>
@@ -367,7 +369,7 @@
             </g>` : null}
           </svg>
           ${!started ? html`<button onClick=${play} className="absolute inset-0 m-auto w-20 h-20 rounded-full bg-gold/90 text-obsidian grid place-items-center shadow-2xl hover:scale-105 transition" aria-label="Oynat"><${Icon} n="Play" s=${36} /></button>` : null}
-          ${started && !ended ? html`<div className="filmcap hidden md:block" style=${{ opacity: capOp }}>
+          ${started && !ended ? html`<div className=${"filmcap hidden md:block" + (ST ? " filmcap-top" : "")} style=${{ opacity: capOp }}>
             ${sc.date ? html`<div className="text-gold text-[13px]">${sc.date}</div>` : null}
             <div className="font-display text-[22px] text-parch leading-tight">${sc.title}</div>
             <p className="text-parch/90 text-[15px] leading-snug mt-1">${sc.text}</p>
@@ -456,7 +458,7 @@
   M.MythFilm = ({ id, onNext }) => {
     const film = (SC.mythFilms || []).find((f) => f.id === id);
     if (!film) return null;
-    const C = MCACHE[id] || (MCACHE[id] = compile(film));
+    const C = MCACHE[id] || (MCACHE[id] = film.cast ? SC.Stage.compile(film) : compile(film));
     const ev = SC.events.find((e) => e.id === id);
     const i = SC.events.findIndex((e) => e.id === id), nx = SC.events[i + 1];
     return html`<${Player} C=${C} aside=${null}
