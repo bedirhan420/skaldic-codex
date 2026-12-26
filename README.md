@@ -1,6 +1,6 @@
 # Skaldic Codex
 
-İskandinav mitolojisi, Viking tarihi, taktik animasyonlu savaş haritaları, tarihsel ve kozmolojik haritalar, runik taşlar, el yazmaları, Şiirsel Edda ve saga kütüphanesi ile Eski Norsça akademisini bir araya getiren Türkçe, interaktif bir web uygulaması.
+İskandinav mitolojisi, Viking tarihi, harita üzerinde animasyonlu savaş anlatımları, tarihsel ve kozmolojik haritalar, runik taşlar, el yazmaları, Şiirsel Edda ve saga kütüphanesi ile Eski Norsça akademisini bir araya getiren Türkçe, interaktif bir web uygulaması.
 
 ## Çalıştırma
 
