@@ -16,7 +16,7 @@
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return false;
     ctx = new AC();
-    master = ctx.createGain(); master.gain.value = prefs.vol; master.connect(ctx.destination);
+    master = ctx.createGain(); master.gain.value = prefs.vol * 1.8; master.connect(ctx.destination);
     const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 4; comp.connect(master);
     musicBus = ctx.createGain(); musicBus.gain.value = prefs.music ? 0.55 : 0; musicBus.connect(comp);
     sfxBus = ctx.createGain(); sfxBus.gain.value = prefs.sfx ? 0.9 : 0; sfxBus.connect(comp);
@@ -291,7 +291,7 @@
       const t = ctx.currentTime;
       if (k === "music") musicBus.gain.setTargetAtTime(v ? 0.55 : 0, t, 0.3);
       if (k === "sfx") { sfxBus.gain.setTargetAtTime(v ? 0.9 : 0, t, 0.1); ambBus.gain.setTargetAtTime(v ? 0.5 : 0, t, 0.3); }
-      if (k === "vol") master.gain.setTargetAtTime(v, t, 0.1);
+      if (k === "vol") master.gain.setTargetAtTime(v * 1.8, t, 0.1);
       if (k === "voice" && !v) Narr.cancel();
     },
     start() { return init(); },
