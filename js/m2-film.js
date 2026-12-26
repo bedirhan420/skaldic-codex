@@ -281,22 +281,55 @@
     const [started, setStarted] = useState(false);
     const box = useRef(null);
     const tRef = useRef(0); tRef.current = t;
-    useEffect(() => { setT(0); setPlaying(false); setStarted(false); }, [C, resetKey]);
+    const [clk, setClk] = useState(0);
+    const AU = SC.Audio, NR = AU && AU.Narr;
+    const [ap, setAp] = useState(() => (AU ? { ...AU.prefs } : {}));
+    const narr = useRef({ i: -1, done: false }), aScene = useRef(-1);
+    const sceneAt = (tt) => { let i = C.scenes.findIndex((s) => tt < s.start + s.dur); return i < 0 ? C.scenes.length - 1 : i; };
+    const [noVoice, setNoVoice] = useState(false);
+    useEffect(() => { setT(0); setPlaying(false); setStarted(false); narr.current = { i: -1, done: false }; aScene.current = -1; AU && AU.stop(); }, [C, resetKey]);
+    useEffect(() => () => AU && AU.stop(), []);
     useEffect(() => {
       if (!playing) return;
       let last = performance.now(), raf;
       const loop = (now) => {
         const dt = Math.min(0.1, (now - last) / 1000); last = now;
-        const nt = tRef.current + dt * speed;
-        if (nt >= C.total) { setT(C.total); setPlaying(false); onEnd && onEnd(); return; }
+        const cur = tRef.current;
+        let nt = cur + dt * speed;
+        const i = sceneAt(cur), sc = C.scenes[i];
+        if (AU) {
+          if (ap.voice && NR.available()) {
+            if (narr.current.i !== i) {
+              narr.current = { i, done: false };
+              const pre = i === 0 ? C.film.title + ". " + (C.film.sub ? C.film.sub.replace(/·/g, ",") + ". " : "") : "";
+              NR.speak(pre + sc.text, speed, () => { if (narr.current.i === i) narr.current.done = true; });
+            }
+            const endT = sc.start + sc.dur - 0.4;
+            if (!narr.current.done && nt > endT && cur <= endT + 0.001) nt = Math.max(cur, endT);
+          }
+          if (aScene.current !== i) { aScene.current = i; AU.scene(C, i); }
+          AU.events(C, cur, nt);
+        }
+        setClk((c) => c + dt * speed);
+        if (nt >= C.total) { setT(C.total); setPlaying(false); AU && AU.finale(); onEnd && onEnd(); return; }
         setT(nt); raf = requestAnimationFrame(loop);
       };
       raf = requestAnimationFrame(loop);
       return () => cancelAnimationFrame(raf);
-    }, [playing, speed, C]);
-    const play = () => { if (t >= C.total - 0.05) setT(0); setStarted(true); setPlaying(true); };
-    const toggle = () => (playing ? setPlaying(false) : play());
-    const seek = (v) => { setStarted(true); setT(clamp(v, 0, C.total)); };
+    }, [playing, speed, C, ap.voice]);
+    const play = () => {
+      if (t >= C.total - 0.05) { setT(0); narr.current = { i: -1, done: false }; aScene.current = -1; }
+      if (AU) { AU.start(); AU.resume(); if (ap.voice && NR.supported() && !NR.available()) setNoVoice(true); }
+      setStarted(true); setPlaying(true);
+    };
+    const pause = () => { setPlaying(false); if (AU) { AU.pause(); if (!narr.current.done) { NR.cancel(); narr.current = { i: -1, done: false }; } } };
+    const toggle = () => (playing ? pause() : play());
+    const seek = (v) => {
+      setStarted(true); const nv = clamp(v, 0, C.total);
+      if (NR && (sceneAt(nv) !== narr.current.i || !narr.current.done)) { NR.cancel(); narr.current = { i: -1, done: false }; }
+      setT(nv);
+    };
+    const setPref = (k, v) => { AU.set(k, v); setAp({ ...AU.prefs }); if (k === "voice" && !v) narr.current = { i: sceneAt(tRef.current), done: true }; if (k === "voice" && v) { narr.current = { i: -1, done: false }; if (NR.supported() && !NR.available()) setNoVoice(true); } };
     const onKey = (e) => {
       if (e.target.tagName === "INPUT" && e.target.type !== "range") return;
       if (e.key === " " || e.key === "k") { e.preventDefault(); toggle(); }
@@ -306,7 +339,7 @@
     const fullscreen = async () => { try { if (document.fullscreenElement) await document.exitFullscreen(); else await box.current.requestFullscreen(); } catch (_) {} };
 
     const ST = C.kind === "stage";
-    const F = ST ? SC.Stage.frame(C, t) : frame(C, t), sc = F.sc, cam = F.cam, now = t;
+    const F = ST ? SC.Stage.frame(C, t) : frame(C, t), sc = F.sc, cam = F.cam, now = clk || t;
     const S = (p) => [CX + (p[0] - cam.x) * cam.k, CY + (p[1] - cam.y) * cam.k];
     const z = sc.layer === "strat" ? 1 : clamp(0.62 + 0.3 * cam.k, 0.8, 1.55);
     const prevSc = F.i > 0 ? C.scenes[F.i - 1] : null;
@@ -344,7 +377,7 @@
               <clipPath id="stage"><rect width=${SW} height=${SH} /></clipPath>
             </defs>
             <g clipPath="url(#stage)">
-              ${ST ? SC.Stage.draw(C, t) : mapFor(sc.layer, cam)}
+              ${ST ? SC.Stage.draw(C, t, now) : mapFor(sc.layer, cam)}
               ${!ST && cross > 0 ? html`<g opacity=${cross}>${mapFor(prevSc.layer, prevSc.cam)}</g>` : null}
               <rect width=${SW} height=${SH} fill="url(#grain)" />
               ${tints}
@@ -397,6 +430,12 @@
             <span className="tabular-nums">${fmt(t)} / ${fmt(C.total)}</span>
             <span className="truncate text-parch/60 hidden sm:inline">· ${F.i + 1}/${C.scenes.length} ${sc.title}</span>
             <span className="ml-auto flex gap-1">${[0.5, 1, 1.5, 2].map((v) => html`<button key=${v} onClick=${() => setSpeed(v)} className=${"px-2 py-1 rounded text-[13px] " + (speed === v ? "bg-gold text-obsidian" : "hover:bg-white/10")}>${v}×</button>`)}</span>
+            ${AU ? html`<span className="flex items-center gap-0.5 border-l border-white/10 pl-2">
+              <button className=${"iconbtn !w-9 !h-9 " + (ap.music ? "text-gold" : "opacity-50")} onClick=${() => setPref("music", !ap.music)} aria-pressed=${ap.music} title=${ap.music ? "Müziği kapat" : "Müziği aç"} aria-label="Müzik"><${Icon} n="Music" s=${17} /></button>
+              <button className=${"iconbtn !w-9 !h-9 " + (ap.sfx ? "text-gold" : "opacity-50")} onClick=${() => setPref("sfx", !ap.sfx)} aria-pressed=${ap.sfx} title=${ap.sfx ? "Ses efektlerini kapat" : "Ses efektlerini aç"} aria-label="Ses efektleri"><${Icon} n=${ap.sfx ? "Volume2" : "VolumeX"} s=${17} /></button>
+              <button className=${"iconbtn !w-9 !h-9 " + (ap.voice && !noVoice ? "text-gold" : "opacity-50")} onClick=${() => setPref("voice", !ap.voice)} aria-pressed=${ap.voice} title=${noVoice ? "Tarayıcınızda Türkçe konuşma sesi bulunamadı" : ap.voice ? "Seslendirmeyi kapat" : "Seslendirmeyi aç"} aria-label="Seslendirme"><${Icon} n=${ap.voice ? "Mic" : "MicOff"} s=${17} /></button>
+              <input type="range" min="0" max="1" step="0.05" value=${ap.vol} onInput=${(e) => setPref("vol", +e.target.value)} className="filmrange w-16 hidden sm:block" aria-label="Ses düzeyi" />
+            </span>` : null}
             <button className="iconbtn !w-10 !h-10" onClick=${fullscreen} aria-label="Tam ekran"><${Icon} n="Maximize" s=${18} /></button>
           </div>
         </div>

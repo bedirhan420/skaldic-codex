@@ -357,9 +357,9 @@
     </g>`;
   };
 
-  const draw = (C, t) => {
+  const draw = (C, t, clock) => {
     let i = C.scenes.findIndex((s) => t < s.start + s.dur); if (i < 0) i = C.scenes.length - 1;
-    const sc = C.scenes[i], u = clamp((t - sc.start) / sc.dur), now = t;
+    const sc = C.scenes[i], u = clamp((t - sc.start) / sc.dur), now = clock !== undefined ? clock : t;
     const qc = ease(u);
     let cam = { x: lerp(sc.cam0[0], sc.cam1[0], qc), y: lerp(sc.cam0[1], sc.cam1[1], qc), k: lerp(sc.cam0[2], sc.cam1[2], qc) };
     (sc.fx || []).forEach((f) => { if (f.t === "shake") { const age = (u - f.t0) * sc.dur; if (age > 0 && age < (f.dur || 1)) { const a = (f.a || 8) * (1 - age / (f.dur || 1)); cam = { ...cam, x: cam.x + Math.sin(now * 60) * a, y: cam.y + Math.cos(now * 47) * a }; } } });
