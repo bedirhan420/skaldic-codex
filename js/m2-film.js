@@ -45,15 +45,18 @@
     const conv = (layer, p) => (layer === "strat" ? XY(p) : p);
     let t = 0, state = {}, prevCam = null;
     const scenes = film.scenes.map((sc) => {
-      const layer = sc.type;
+      const layer = sc.type === "strat" ? "strat" : sc.map || "tac";
       const cam = sc.cam.ll ? (() => { const [x, y] = XY(sc.cam.ll); return { x, y, k: sc.cam.k }; })() : { ...sc.cam };
       const before = JSON.parse(JSON.stringify(state));
       const moves = {};
       for (const id in sc.units || {}) {
-        const spec = sc.units[id], def = film.units[id], ul = def.layer || "tac";
+        const spec = sc.units[id], def = film.units[id];
+        if (!def) continue;
+        const ul = def.layer === "strat" ? "strat" : layer;
+        if (ul !== layer) continue;
         if (spec === null) { moves[id] = null; delete state[id]; continue; }
         const o = Array.isArray(spec) ? { p: [spec[0], spec[1]], s: spec[2] } : spec;
-        const prev = before[id];
+        const prev = before[id] && before[id].layer === layer ? before[id] : null;
         const p = o.p ? conv(ul, o.p) : prev ? [prev.x, prev.y] : [0, 0];
         const start = prev ? [prev.x, prev.y] : o.from ? conv(ul, o.from) : p;
         const via = (o.via || []).map((v) => conv(ul, v));
@@ -64,7 +67,7 @@
         let dir = prev ? prev.dir : 1;
         if (moving) { const dx = p[0] - (via.length ? via[via.length - 1][0] : start[0]); if (Math.abs(dx) > 0.5) dir = dx < 0 ? -1 : 1; }
         moves[id] = { path, start, p, s0, s1, m: o.m || [0.08, 0.78], fresh: !prev, dir0: prev ? prev.dir : dir, dir };
-        state[id] = { x: p[0], y: p[1], s: s1, dir };
+        state[id] = { x: p[0], y: p[1], s: s1, dir, layer };
       }
       const arrows = (sc.arrows || []).map((a) => ({ ...a, P: withLen(smooth(a.p.map((q) => conv(layer, q)), 12)) }));
       const fx = (sc.fx || []).map((f) => ({ ...f, at: f.ll ? XY(f.ll) : f.at }));
@@ -81,11 +84,20 @@
   const rng = (seed) => () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 
   const TacMap = React.memo(({ map }) => {
-    const LAND = "#d8c89f", WATER = "#7fa0ad", FLAT = "#e8dcba", MARSH = "#b9bf93";
+    const LAND = "#d8c89f", WATER = "#7fa0ad";
+    const K = { land: LAND, water: WATER, flat: "#e8dcba", marsh: "#b9bf93", void: "#171923", ice: "#dce8ee", fire: "#c95a2e", gold: "#e3cf93", green: "#a9b57e", grove: "#5f7446", light: "#ece3c0", dark: "#3b3545", stone: "#b7bcbd", deep: "#4a3f38", bark: "#6b4a2e" };
+    const SK = { water: "#5e7f8c", void: "#2a2d3a", ice: "#9fb7c3", fire: "#8a3418", dark: "#211d27", grove: "#3e4e2c", bark: "#3d2a1a" };
     const els = [];
-    els.push(html`<rect key="b" x="-2000" y="-2000" width="5000" height="5000" fill=${map.base === "water" ? WATER : LAND} />`);
+    els.push(html`<rect key="b" x="-2000" y="-2000" width="5000" height="5000" fill=${K[map.base] || LAND} />`);
     map.f.forEach((f, i) => {
-      if (f.t === "area") els.push(html`<path key=${i} d=${f.d} fill=${f.k === "water" ? WATER : f.k === "flat" ? FLAT : f.k === "marsh" ? MARSH : LAND} stroke=${f.k === "water" ? "#5e7f8c" : "#8b7547"} strokeWidth=${f.k === "flat" ? 0.6 : 1.4} />`);
+      if (f.t === "area") { const fill = K[f.k] || LAND, st = SK[f.k] || "#8b7547", sw = f.k === "flat" ? 0.6 : 1.4;
+        els.push(f.e ? html`<ellipse key=${i} cx=${f.e[0]} cy=${f.e[1]} rx=${f.e[2]} ry=${f.e[3]} fill=${fill} stroke=${st} strokeWidth=${sw} />` : html`<path key=${i} d=${f.d} fill=${fill} stroke=${st} strokeWidth=${sw} />`); }
+      else if (f.t === "stars") { const r = rng(i * 31 + 5), dots = []; for (let k = 0; k < (f.n || 120); k++) dots.push(html`<circle key=${k} cx=${(f.b || [0, 0, 1000, 820])[0] + r() * ((f.b || [0, 0, 1000, 820])[2])} cy=${(f.b || [0, 0, 1000, 820])[1] + r() * ((f.b || [0, 0, 1000, 820])[3])} r=${0.6 + r() * 1.4} fill="#f4efe6" opacity=${0.25 + r() * 0.6} />`); els.push(html`<g key=${i}>${dots}</g>`); }
+      else if (f.t === "root") els.push(html`<path key=${i} d=${f.d} fill="none" stroke="#6b4a2e" strokeWidth=${f.w || 16} strokeLinecap="round" />`);
+      else if (f.t === "serpent") els.push(html`<ellipse key=${i} cx=${f.e[0]} cy=${f.e[1]} rx=${f.e[2]} ry=${f.e[3]} fill="none" stroke="#3f6b46" strokeWidth="7" strokeDasharray="22 6" opacity=".8" />`);
+      else if (f.t === "rainbow") els.push(html`<g key=${i} fill="none" strokeLinecap="round" opacity=".9">${["#c8502a", "#e3c46b", "#6f9a5a", "#5d86b0"].map((c, j) => html`<path key=${j} d=${f.d} stroke=${c} strokeWidth="4" transform=${`translate(${(j - 1.5) * 3.4},${(j - 1.5) * 1.5})`} strokeDasharray=${f.broken ? "40 26" : null} />`)}</g>`);
+      else if (f.t === "mtn") { const r = rng(i * 911 + 3), m = []; for (let k = 0; k < (f.n || 4); k++) { const x = f.c[0] + (r() - 0.5) * (f.w || 90), y = f.c[1] + (r() - 0.5) * 30, h = 18 + r() * 18; m.push(html`<path key=${k} d=${`M${x - h * 0.8},${y} L${x},${y - h} L${x + h * 0.8},${y} Z`} fill=${f.c2 || "#9c9a94"} stroke="#4f4c47" strokeWidth="1" />`); m.push(html`<path key=${"s" + k} d=${`M${x - h * 0.25},${y - h * 0.68} L${x},${y - h} L${x + h * 0.25},${y - h * 0.68} Z`} fill="#f2f0ea" />`); } els.push(html`<g key=${i}>${m}</g>`); }
+      else if (f.t === "hall") els.push(html`<g key=${i} transform=${`translate(${f.c[0]},${f.c[1]}) scale(${f.s || 1})`}><rect x="-16" y="-7" width="32" height="14" fill="#6b4a2e" stroke="#2c1d10" /><path d="M-19,-7 L0,-18 L19,-7 Z" fill=${f.gold ? "#e3c46b" : "#8a5a2b"} stroke="#2c1d10" /><path d="M-13,-12 L-17,-20 M13,-12 L17,-20" stroke="#2c1d10" strokeWidth="1.4" /><rect x="-3" y="0" width="6" height="7" fill="#1a1410" /></g>`);
       else if (f.t === "river") els.push(html`<g key=${i}><path d=${f.d} fill="none" stroke="#5e7f8c" strokeWidth=${f.w + 3} strokeLinecap="round" /><path d=${f.d} fill="none" stroke=${WATER} strokeWidth=${f.w} strokeLinecap="round" /></g>`);
       else if (f.t === "road") els.push(html`<path key=${i} d=${f.d} fill="none" stroke="#8a6a3c" strokeWidth="2.4" strokeDasharray="7 5" opacity=".75" />`);
       else if (f.t === "hill") els.push(html`<g key=${i} fill="none" stroke="#9c8352" strokeWidth="1.2" opacity=".8">${[1, 0.68, 0.38].map((q, j) => html`<ellipse key=${j} cx=${f.c[0]} cy=${f.c[1]} rx=${f.rx * q} ry=${f.ry * q} fill=${j === 0 ? "#cdb98a" : "none"} />`)}</g>`);
@@ -122,6 +134,15 @@
         <path d="M-3,-17 L-3,-4 M3,-17 L3,-4" stroke=${lt} strokeWidth="1.4" opacity=".8" />
         <g fill="#e9dcc0" stroke="#2c1d10" strokeWidth=".5">${[-12, -6, 0, 6, 12].map((x) => html`<circle key=${x} cx=${x} cy="1.6" r="1.9" />`)}</g>
       </g>`;
+    } else if (def.t === "fig") {
+      const r = 15 * z * (def.big || 1) * (0.3 + 0.7 * clamp(st.s, 0, 2));
+      body = html`<g>
+        <circle r=${r + 3 * z} fill="#111317" opacity=".35" />
+        <circle r=${r} fill=${c} stroke=${dk} strokeWidth=${1.8 * z} />
+        <circle r=${r * 0.78} fill="none" stroke=${lt} strokeWidth=${1 * z} opacity=".7" />
+        <text y=${r * 0.36} textAnchor="middle" className="fl-glyph" fontSize=${r * 1.05}>${def.g || (def.l || "?")[0]}</text>
+      </g>`;
+      if (lab) return html`<g key=${key} transform=${`translate(${st.X.toFixed(1)},${st.Y.toFixed(1)})`} opacity=${st.op}>${body}<text y=${r + 15 * Math.min(1.2, z)} textAnchor="middle" className="fl-unit" fontSize=${12.5 * Math.min(1.2, z)}>${def.l}</text></g>`;
     } else if (def.t === "civ") {
       body = html`<g transform=${`scale(${z})`} fill=${c} stroke="#3d3a33" strokeWidth=".8">${[[-8, 2], [0, -3], [8, 2], [-3, 7], [5, 7]].slice(0, 2 + Math.round(st.s * 3)).map(([x, y], i) => html`<circle key=${i} cx=${x} cy=${y} r="4.2" />`)}</g>`;
     } else {
@@ -188,16 +209,30 @@
       </g>`;
     }
     if (f.t === "label" || f.t === "gold") {
-      const sc = clamp(age / 0.5), gold = f.t === "gold";
+      const sc = clamp(age / 0.5) * (f.dur ? clamp(1 - (age - f.dur) / 0.6) : 1), gold = f.t === "gold";
       return html`<g key=${key} transform=${`translate(${X},${Y - 6 * (1 - sc)})`} opacity=${sc}>
         <rect x=${-f.text.length * 4.3 - 12} y="-15" width=${f.text.length * 8.6 + 24} height="25" rx="5" fill=${gold ? "#3a2c0e" : "#1a1410"} fillOpacity=".88" stroke=${gold ? "#e3c46b" : "#c59b27"} />
         ${gold ? html`<circle cx=${-f.text.length * 4.3 - 2} cy="-2.5" r="5" fill="#e3c46b" stroke="#7a5d14" />` : null}
         <text x=${gold ? 6 : 0} y="2.5" textAnchor="middle" className="fl-callout" fontSize="14">${f.text}</text>
       </g>`;
     }
+    if (f.t === "glow") {
+      const sc = clamp(age / 0.8), pl = 0.85 + 0.15 * Math.sin(now * 3 + X);
+      const out = f.dur ? clamp(1 - (age - f.dur) / 0.8) : 1;
+      return html`<g key=${key} opacity=${sc * out} style=${{ mixBlendMode: "screen" }}>
+        <circle cx=${X} cy=${Y} r=${(f.r || 40) * pl * Math.min(2, z)} fill=${f.c || "#f6d77a"} opacity=".18" />
+        <circle cx=${X} cy=${Y} r=${(f.r || 40) * 0.55 * pl * Math.min(2, z)} fill=${f.c || "#f6d77a"} opacity=".3" />
+        <circle cx=${X} cy=${Y} r=${(f.r || 40) * 0.22 * Math.min(2, z)} fill="#fff6d8" opacity=".55" />
+      </g>`;
+    }
+    if (f.t === "wave") {
+      const R = (f.r || 120) * Math.min(2, z);
+      return html`<g key=${key} fill="none" stroke=${f.c || "#7fa0ad"}>${[0, 0.33, 0.66].map((o) => { const q = (age * 0.6 + o) % 1; return html`<circle key=${o} cx=${X} cy=${Y} r=${R * q} strokeWidth=${4 * (1 - q) + 0.5} opacity=${(1 - q) * clamp(age / 0.4)} />`; })}</g>`;
+    }
     if (f.t === "ring") {
       const sc = clamp(age / 0.8);
-      return html`<circle key=${key} cx=${X} cy=${Y} r=${(f.r || 60) * Math.min(2.2, z) * (0.7 + 0.3 * sc)} fill="none" stroke="#a8382b" strokeWidth="4" strokeDasharray="10 7" opacity=${0.85 * sc} />`;
+      const out = f.dur ? clamp(1 - (age - f.dur) / 0.6) : 1;
+      return html`<circle key=${key} cx=${X} cy=${Y} r=${(f.r || 60) * Math.min(2.2, z) * (0.7 + 0.3 * sc)} fill="none" stroke=${f.c || "#a8382b"} strokeWidth="4" strokeDasharray="10 7" opacity=${0.85 * sc * out} />`;
     }
     return null;
   };
@@ -213,8 +248,7 @@
     const ids = new Set([...Object.keys(sc.before), ...Object.keys(sc.moves)]);
     ids.forEach((id) => {
       const def = film.units[id]; if (!def) return;
-      const layer = def.layer || "tac"; if (layer !== sc.layer) return;
-      const mv = sc.moves[id], b = sc.before[id];
+      const mv = sc.moves[id], b0 = sc.before[id], b = b0 && b0.layer === sc.layer ? b0 : null;
       if (mv === undefined) { if (b) units.push({ id, def, x: b.x, y: b.y, s: b.s, dir: b.dir, op: 1 }); return; }
       if (mv === null) { if (b) units.push({ id, def, x: b.x, y: b.y, s: b.s, dir: b.dir, op: 1 - clamp(u / 0.4) }); return; }
       const q = ease(clamp((u - mv.m[0]) / (mv.m[1] - mv.m[0])));
@@ -227,26 +261,34 @@
   };
 
   const fmt = (s) => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+  const hash = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+  const tintOf = (sc) => sc && sc.tint ? sc.tint : null;
+  const Weather = ({ kind, now, op }) => {
+    if (!kind || op <= 0) return null;
+    const N = kind === "snow" ? 90 : 60, out = [];
+    for (let i = 0; i < N; i++) {
+      const a = hash(i), b = hash(i + 99), c = hash(i + 7);
+      if (kind === "snow") { const y = ((b * SH + now * (22 + c * 30)) % (SH + 20)) - 10, x = (a * SW + Math.sin(now * 0.8 + i) * 14) % SW; out.push(html`<circle key=${i} cx=${x} cy=${y} r=${1.2 + c * 2.2} fill="#fff" opacity=${0.5 + c * 0.4} />`); }
+      else { const y = SH - (((b * SH + now * (25 + c * 40)) % (SH + 20)) - 10), x = (a * SW + Math.sin(now * 1.3 + i) * 18) % SW; out.push(html`<circle key=${i} cx=${x} cy=${y} r=${1 + c * 2} fill=${kind === "ash" ? "#8a8580" : "#f29a45"} opacity=${0.45 + c * 0.45} />`); }
+    }
+    return html`<g opacity=${op} pointerEvents="none">${out}</g>`;
+  };
 
-  M.Film = ({ focusId }) => {
-    const { mark } = SC.UI.useProg();
-    const [fid, setFid] = useState(focusId && SC.films.some((f) => f.id === focusId) ? focusId : "stamford1066");
-    const C = useMemo(() => compile(SC.films.find((f) => f.id === fid)), [fid]);
+  const Player = ({ C, onEnd, end, aside, resetKey }) => {
     const [t, setT] = useState(0);
     const [playing, setPlaying] = useState(false);
     const [speed, setSpeed] = useState(1);
     const [started, setStarted] = useState(false);
     const box = useRef(null);
     const tRef = useRef(0); tRef.current = t;
-    useEffect(() => { if (focusId && SC.films.some((f) => f.id === focusId)) setFid(focusId); }, [focusId]);
-    useEffect(() => { setT(0); setPlaying(false); setStarted(false); }, [fid]);
+    useEffect(() => { setT(0); setPlaying(false); setStarted(false); }, [C, resetKey]);
     useEffect(() => {
       if (!playing) return;
       let last = performance.now(), raf;
       const loop = (now) => {
         const dt = Math.min(0.1, (now - last) / 1000); last = now;
         const nt = tRef.current + dt * speed;
-        if (nt >= C.total) { setT(C.total); setPlaying(false); mark("sims", C.film.id); return; }
+        if (nt >= C.total) { setT(C.total); setPlaying(false); onEnd && onEnd(); return; }
         setT(nt); raf = requestAnimationFrame(loop);
       };
       raf = requestAnimationFrame(loop);
@@ -265,33 +307,33 @@
 
     const F = frame(C, t), sc = F.sc, cam = F.cam, now = t;
     const S = (p) => [CX + (p[0] - cam.x) * cam.k, CY + (p[1] - cam.y) * cam.k];
-    const z = sc.layer === "tac" ? clamp(0.62 + 0.3 * cam.k, 0.8, 1.55) : 1;
+    const z = sc.layer === "strat" ? 1 : clamp(0.62 + 0.3 * cam.k, 0.8, 1.55);
     const prevSc = F.i > 0 ? C.scenes[F.i - 1] : null;
     const cross = prevSc && prevSc.layer !== sc.layer && F.u < 0.2 ? 1 - F.u / 0.2 : 0;
+    const mapOf = (layer) => (C.film.maps && C.film.maps[layer]) || (SC.mythMaps && SC.mythMaps[layer]) || C.film.map;
     const labelsFor = (layer, cm) => {
       const Sx = (p) => [CX + (p[0] - cm.x) * cm.k, CY + (p[1] - cm.y) * cm.k];
       if (layer === "strat") return html`<g pointerEvents="none">${C.film.stratLabels.map((l, i) => { const [x, y] = Sx(XY(l.ll)); return html`<g key=${i}>${l.sea ? null : html`<circle cx=${x} cy=${y + 6} r="2.8" fill="#3b2f20" />`}<text x=${x + (l.dx || 0)} y=${y + (l.dy || 0)} textAnchor="middle" className=${l.sea ? "fl-sea" : "fl-place"} fontSize=${l.sea ? 18 : 13.5}>${l.t}</text></g>`; })}</g>`;
       const g = clamp(Math.sqrt(cm.k), 0.85, 1.3);
-      return html`<g pointerEvents="none">${C.film.map.f.filter((f) => f.t === "label").map((f, i) => { const [x, y] = Sx(f.c); return html`<text key=${i} x=${x} y=${y} textAnchor="middle" className=${"fl-" + f.k} fontSize=${f.s * g}>${f.txt}</text>`; })}</g>`;
+      return html`<g pointerEvents="none">${mapOf(layer).f.filter((f) => f.t === "label").map((f, i) => { const [x, y] = Sx(f.c); return html`<text key=${i} x=${x} y=${y} textAnchor="middle" className=${"fl-" + f.k} fontSize=${f.s * g}>${f.txt}</text>`; })}</g>`;
     };
     const mapFor = (layer, cm) => html`<g transform=${`translate(${CX} ${CY}) scale(${cm.k}) translate(${-cm.x} ${-cm.y})`}>
-      ${layer === "strat" ? html`<${StratMap} k=${cm.k} />` : html`<${TacMap} map=${C.film.map} />`}
-          </g>
+      ${layer === "strat" ? html`<${StratMap} k=${cm.k} />` : html`<${TacMap} map=${mapOf(layer)} />`}
+    </g>
     ${labelsFor(layer, cm)}`;
     const fac = (f) => C.film.factions[f] || { c: "#888888" };
     const capOp = clamp(F.u / 0.08);
     const intro = started ? clamp(1 - (t - 0.2) / 2.6) * (t < 3 ? 1 : 0) : 1;
     const ended = t >= C.total - 0.01 && started;
-    const battle = SC.battles.find((b) => b.id === C.film.battle);
-    const libLink = { stamford1066: { t: "lib", id: "heimskringla", sec: "hardrada2-94" }, hafrsfjord872: { t: "lib", id: "heimskringla", sec: "harald-19" } }[C.film.id];
+    // ton ve hava geçişi
+    const qT = clamp(F.u / 0.3), tc = tintOf(sc), tp = tintOf(prevSc);
+    const tints = [];
+    if (tp && qT < 1) tints.push(html`<rect key="tp" width=${SW} height=${SH} fill=${tp.c} opacity=${tp.a * (1 - qT)} pointerEvents="none" />`);
+    if (tc) tints.push(html`<rect key="tc" width=${SW} height=${SH} fill=${tc.c} opacity=${tc.a * (tp && tp.c === tc.c ? 1 : qT)} pointerEvents="none" />`);
+    const wNow = sc.weather, wPrev = prevSc && prevSc.weather;
+    const showLab = C.film.labels || sc.layer === "strat" || z >= 1.05;
 
     return html`<div>
-      <div className="flex gap-2 overflow-x-auto pb-2 mb-3 snap-x">
-        ${SC.films.map((f) => html`<button key=${f.id} onClick=${() => setFid(f.id)} className=${"scen snap-start " + (f.id === fid ? "scen-on" : "")}>
-          <span className="font-display text-2xl">${f.year}</span><span className="text-[14px] leading-tight">${f.title}</span>
-        </button>`)}
-      </div>
-
       <div ref=${box} tabIndex="0" onKeyDown=${onKey} className="film rounded-lg overflow-hidden bg-black outline-none focus-visible:ring-2 ring-gold">
         <div className="relative">
           <svg viewBox=${`0 0 ${SW} ${SH}`} className="block w-full h-auto select-none" role="img" aria-label=${C.film.title + " animasyonlu harita"} onClick=${toggle}>
@@ -304,22 +346,24 @@
               ${mapFor(sc.layer, cam)}
               ${cross > 0 ? html`<g opacity=${cross}>${mapFor(prevSc.layer, prevSc.cam)}</g>` : null}
               <rect width=${SW} height=${SH} fill="url(#grain)" />
+              ${tints}
               <g opacity=${1 - cross}>
                 ${sc.arrows.map((a, k) => arrowEl(a, fac(a.f), clamp((F.u - a.t0) / Math.max(0.01, a.t1 - a.t0)), S, "a" + k, z))}
-                ${F.units.map((uu) => { const [X, Y] = S([uu.x, uu.y]); return unitGlyph(uu.def, fac(uu.def.f), { X, Y, s: uu.s, dir: uu.dir, op: uu.op }, z, uu.id, sc.layer === "strat" || z >= 1.05); })}
+                ${F.units.map((uu) => { const [X, Y] = S([uu.x, uu.y]); return unitGlyph(uu.def, fac(uu.def.f), { X, Y, s: uu.s, dir: uu.dir, op: uu.op }, z, uu.id, showLab); })}
                 ${sc.fx.map((f, k) => fxEl(f, (F.u - f.t0) * sc.dur, now, S, "f" + k, z))}
               </g>
+              <${Weather} kind=${wNow || wPrev} now=${now} op=${wNow ? (wPrev === wNow ? 1 : qT) : wPrev ? 1 - qT : 0} />
               <rect width=${SW} height=${SH} fill="url(#vig)" pointerEvents="none" />
               <g transform="translate(18,24)" opacity=".95">
-                ${Object.entries(C.film.factions).filter(([k]) => k !== "c" || C.film.id === "lindisfarne793").map(([k, f], j) => html`<g key=${k} transform=${`translate(0,${j * 22})`}><rect width="16" height="12" y="-10" rx="2" fill=${f.c} stroke=${shade(f.c, 0.55)} /><text x="24" className="fl-legend">${f.n}</text></g>`)}
+                ${Object.entries(C.film.factions).filter(([, f]) => f.leg !== false).map(([k, f], j) => html`<g key=${k} transform=${`translate(0,${j * 22})`}><rect width="16" height="12" y="-10" rx="2" fill=${f.c} stroke=${shade(f.c, 0.55)} /><text x="24" className="fl-legend">${f.n}</text></g>`)}
               </g>
               <text x=${SW - 18} y="30" textAnchor="end" className="fl-date">${sc.date || ""}</text>
             </g>
             ${intro > 0.01 ? html`<g opacity=${intro} pointerEvents="none">
               <rect width=${SW} height=${SH} fill="#0d0f12" opacity=".72" />
-              <text x=${CX} y=${CY - 30} textAnchor="middle" className="fl-title">${C.film.title}</text>
-              <text x=${CX} y=${CY + 14} textAnchor="middle" className="fl-sub">${battle ? battle.date + " · " + battle.place : C.film.year}</text>
-              <text x=${CX} y=${CY + 44} textAnchor="middle" className="fl-note">Kaynaklara dayalı animasyonlu canlandırma</text>
+              <text x=${CX} y=${CY - 30} textAnchor="middle" className="fl-title" fontSize=${C.film.title.length > 26 ? 36 : 46}>${C.film.title}</text>
+              <text x=${CX} y=${CY + 14} textAnchor="middle" className="fl-sub">${C.film.sub || C.film.year}</text>
+              <text x=${CX} y=${CY + 44} textAnchor="middle" className="fl-note">${C.film.note || "Kaynaklara dayalı animasyonlu canlandırma"}</text>
             </g>` : null}
           </svg>
           ${!started ? html`<button onClick=${play} className="absolute inset-0 m-auto w-20 h-20 rounded-full bg-gold/90 text-obsidian grid place-items-center shadow-2xl hover:scale-105 transition" aria-label="Oynat"><${Icon} n="Play" s=${36} /></button>` : null}
@@ -330,11 +374,11 @@
           </div>` : null}
           ${ended ? html`<div className="absolute inset-0 bg-black/75 grid place-items-center p-4">
             <div className="text-center max-w-xl">
-              <div className="text-gold text-[13px]">Tarihte sonuç</div>
-              <div className="font-display text-3xl text-parch mt-1">${battle ? battle.hist.outcome : ""}</div>
+              <div className="text-gold text-[13px]">${end.kicker}</div>
+              <div className="font-display text-3xl text-parch mt-1">${end.title}</div>
               <div className="flex justify-center gap-2 mt-4">
                 <button className="btn-gold" onClick=${() => { setT(0); setStarted(true); setPlaying(true); }}><${Icon} n="RotateCcw" s=${16} /> Yeniden izle</button>
-                <button className="btn-ghost" onClick=${() => { const i = SC.films.findIndex((f) => f.id === fid); setFid(SC.films[(i + 1) % SC.films.length].id); }}>Sonraki savaş <${Icon} n="ChevronRight" s=${16} /></button>
+                ${end.onNext ? html`<button className="btn-ghost" onClick=${end.onNext}>${end.nextLabel} <${Icon} n="ChevronRight" s=${16} /></button>` : null}
               </div>
             </div>
           </div>` : null}
@@ -360,30 +404,62 @@
         <div className="font-display text-xl text-ink">${sc.title}</div>
         <p className="text-ink/90 mt-1">${sc.text}</p>
       </div>
-
-      <div className="grid lg:grid-cols-[minmax(0,1fr)_380px] gap-5 mt-5">
+      ${aside !== undefined ? html`<div className=${aside ? "grid lg:grid-cols-[minmax(0,1fr)_380px] gap-5 mt-5" : "mt-4"}>
         <div className="iron rounded-lg p-4">
           <h4 className="font-display text-lg text-gold mb-2">Sahneler ve anlatım</h4>
-          <ol className="space-y-1">${C.scenes.map((s, k) => html`<li key=${k}><button onClick=${() => { seek(s.start + 0.01); }} className=${"w-full text-left rounded px-2 py-1.5 flex gap-3 " + (k === F.i ? "bg-gold/15 text-parch" : "text-parch/75 hover:bg-white/5")}>
+          <ol className="space-y-1">${C.scenes.map((s, k) => html`<li key=${k}><button onClick=${() => seek(s.start + 0.01)} className=${"w-full text-left rounded px-2 py-1.5 flex gap-3 " + (k === F.i ? "bg-gold/15 text-parch" : "text-parch/75 hover:bg-white/5")}>
             <span className="tabular-nums text-parch/50 w-10 shrink-0">${fmt(s.start)}</span>
             <span><span className="block">${s.title}${s.date ? html`<span className="text-parch/50"> · ${s.date}</span>` : null}</span>
             ${k === F.i ? html`<span className="block text-[14px] text-parch/70 mt-0.5">${s.text}</span>` : null}</span>
           </button></li>`)}</ol>
         </div>
-        ${battle ? html`<aside className="parch p-5 self-start">
-          <div className="text-[12px] text-blood font-semibold">Tarihsel değerlendirme</div>
-          <div className="font-display text-2xl text-ink">${battle.hist.outcome}</div>
-          <p className="text-ink/90 mt-2 leading-relaxed text-[15px]">${battle.hist.text}</p>
-          <h5 className="h4">Belirleyici etkenler</h5>
-          <div className="flex flex-wrap gap-1.5">${battle.hist.factors.map((f) => html`<span key=${f} className="chip">${f}</span>`)}</div>
-          <div className="flex flex-wrap gap-2 mt-4">
-            ${battle.leaders.map((id) => html`<${CharLink} key=${id} id=${id} />`)}
-            <${XLink} l=${{ t: "map", id: battle.map }} />
-            ${libLink ? html`<${XLink} l=${libLink} />` : null}
-          </div>
-          <p className="text-[12px] text-ink/55 mt-3">Birlik sayıları ve konumları kaynaklara dayalı bir canlandırmadır; Viking Çağı savaşlarının ayrıntılı düzeni çoğu zaman bilinmez.</p>
-        </aside>` : null}
-      </div>
+        ${aside || null}
+      </div>` : null}
     </div>`;
+  };
+
+  M.Film = ({ focusId }) => {
+    const { mark } = SC.UI.useProg();
+    const [fid, setFid] = useState(focusId && SC.films.some((f) => f.id === focusId) ? focusId : "stamford1066");
+    const C = useMemo(() => compile(SC.films.find((f) => f.id === fid)), [fid]);
+    useEffect(() => { if (focusId && SC.films.some((f) => f.id === focusId)) setFid(focusId); }, [focusId]);
+    const battle = SC.battles.find((b) => b.id === C.film.battle);
+    if (battle && !C.film.sub) C.film.sub = battle.date + " · " + battle.place;
+    const libLink = { stamford1066: { t: "lib", id: "heimskringla", sec: "hardrada2-94" }, hafrsfjord872: { t: "lib", id: "heimskringla", sec: "harald-19" } }[C.film.id];
+    const next = () => { const i = SC.films.findIndex((f) => f.id === fid); setFid(SC.films[(i + 1) % SC.films.length].id); };
+    const aside = battle ? html`<aside className="parch p-5 self-start">
+      <div className="text-[12px] text-blood font-semibold">Tarihsel değerlendirme</div>
+      <div className="font-display text-2xl text-ink">${battle.hist.outcome}</div>
+      <p className="text-ink/90 mt-2 leading-relaxed text-[15px]">${battle.hist.text}</p>
+      <h5 className="h4">Belirleyici etkenler</h5>
+      <div className="flex flex-wrap gap-1.5">${battle.hist.factors.map((f) => html`<span key=${f} className="chip">${f}</span>`)}</div>
+      <div className="flex flex-wrap gap-2 mt-4">
+        ${battle.leaders.map((id) => html`<${CharLink} key=${id} id=${id} />`)}
+        <${XLink} l=${{ t: "map", id: battle.map }} />
+        ${libLink ? html`<${XLink} l=${libLink} />` : null}
+      </div>
+      <p className="text-[12px] text-ink/55 mt-3">Birlik sayıları ve konumları kaynaklara dayalı bir canlandırmadır; Viking Çağı savaşlarının ayrıntılı düzeni çoğu zaman bilinmez.</p>
+    </aside>` : null;
+    return html`<div>
+      <div className="flex gap-2 overflow-x-auto pb-2 mb-3 snap-x">
+        ${SC.films.map((f) => html`<button key=${f.id} onClick=${() => setFid(f.id)} className=${"scen snap-start " + (f.id === fid ? "scen-on" : "")}>
+          <span className="font-display text-2xl">${f.year}</span><span className="text-[14px] leading-tight">${f.title}</span>
+        </button>`)}
+      </div>
+      <${Player} C=${C} onEnd=${() => mark("sims", C.film.id)} aside=${aside}
+        end=${{ kicker: "Tarihte sonuç", title: battle ? battle.hist.outcome : "", onNext: next, nextLabel: "Sonraki savaş" }} />
+    </div>`;
+  };
+
+  // Edda olayları için oynatıcı (Kronoloji içinde)
+  const MCACHE = {};
+  M.MythFilm = ({ id, onNext }) => {
+    const film = (SC.mythFilms || []).find((f) => f.id === id);
+    if (!film) return null;
+    const C = MCACHE[id] || (MCACHE[id] = compile(film));
+    const ev = SC.events.find((e) => e.id === id);
+    const i = SC.events.findIndex((e) => e.id === id), nx = SC.events[i + 1];
+    return html`<${Player} C=${C} aside=${null}
+      end=${{ kicker: ev ? ev.phase + " · " + ev.src : "", title: film.title, onNext: nx ? () => onNext(nx.id) : null, nextLabel: nx ? "Sonraki olay: " + nx.title : "" }} />`;
   };
 }

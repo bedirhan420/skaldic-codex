@@ -24,6 +24,8 @@
           </button>`)}
         </div>`)}
       </nav>
+      <div className="min-w-0">
+      ${M.MythFilm ? html`<div className="mb-5"><${M.MythFilm} key=${ev.id} id=${ev.id} onNext=${setSel} /></div>` : null}
       <article className="parch p-5 sm:p-7">
         <div className="text-[12px] text-blood font-semibold">${ev.phase} · Kaynak: ${ev.src}</div>
         <h3 className="font-display text-3xl text-ink leading-tight mt-1">${ev.title}</h3>
@@ -52,6 +54,7 @@
         </blockquote>`}
         ${ev.chars.length > 0 && html`<div className="mt-5"><div className="text-[13px] text-ink/60 mb-1">İlgili figürler</div><div className="flex flex-wrap gap-2">${ev.chars.map((id) => html`<${CharLink} key=${id} id=${id} />`)}</div></div>`}
       </article>
+      </div>
     </div>`;
   };
 
@@ -63,7 +66,7 @@
       if (focus.t === "battle") setTab("sim");
     }, [focus]);
     return html`<section>
-      <${Section} title="Olaylar ve Savaşlar" on="Atburðir ok orrostur" sub="Edda şiirlerine göre evrenin yaratılışından Ragnarök'e uzanan mitolojik kronoloji ve tarihsel baskınları harita üzerinde sahne sahne anlatan animasyonlu savaş belgeselleri." />
+      <${Section} title="Olaylar ve Savaşlar" on="Atburðir ok orrostur" sub="Edda şiirlerine göre evrenin yaratılışından Ragnarök'e uzanan mitolojik olaylar ve tarihsel baskınları harita üzerinde sahne sahne anlatan animasyonlu savaş belgeselleri." />
       <${Tabs} v=${tab} set=${setTab} tabs=${[{ id: "sim", l: "Animasyonlu Savaşlar", i: "Clapperboard" }, { id: "edda", l: "Edda Kronolojisi", i: "ScrollText" }]} />
       ${tab === "edda" ? html`<${Chronology} focusId=${focus && focus.t === "event" ? focus.id : null} />` : html`<${M.Film} focusId=${focus && focus.t === "battle" ? focus.id : null} />`}
     </section>`;

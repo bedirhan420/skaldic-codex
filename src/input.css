@@ -94,3 +94,6 @@
 .fl-title { font-family: "Cinzel", serif; font-size: 46px; font-weight: 700; fill: #F4EFE6; letter-spacing: .04em; }
 .fl-sub { font-family: "Cormorant Garamond", serif; font-size: 24px; fill: #E3C46B; }
 .fl-note { font-family: "Inter", sans-serif; font-size: 13px; fill: rgba(244,239,230,.6); letter-spacing: .1em; }
+.fl-myth { font-family: "Cinzel", serif; font-weight: 600; fill: #F4EFE6; paint-order: stroke; stroke: #111317; stroke-width: 4px; stroke-linejoin: round; letter-spacing: .08em; }
+.fl-mythsmall { font-family: "Inter", sans-serif; fill: #e9dfc9; paint-order: stroke; stroke: #111317; stroke-width: 3px; stroke-linejoin: round; }
+.fl-glyph { font-family: "Cinzel", "Noto Sans Runic", serif; font-weight: 700; fill: #F4EFE6; paint-order: stroke; stroke: rgba(0,0,0,.35); stroke-width: 1.5px; }

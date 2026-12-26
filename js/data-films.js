@@ -68,7 +68,7 @@ SC.films = [
 
   {
     id: "paris845", battle: "paris845", title: "Paris Kuşatması", year: 845,
-    factions: { v: { n: "Reginherus'un ordusu", c: "#a8382b" }, a: { n: "Batı Frankya", c: "#2f5d8a" }, c: { n: "Esirler", c: "#8d8a80" } },
+    factions: { v: { n: "Reginherus'un ordusu", c: "#a8382b" }, a: { n: "Batı Frankya", c: "#2f5d8a" }, c: { n: "Esirler", c: "#8d8a80", leg: false } },
     units: {
       sf: { f: "v", t: "ship", l: "120 gemi", layer: "strat" },
       sh1: { f: "v", t: "ship" }, sh2: { f: "v", t: "ship" }, sh3: { f: "v", t: "ship" },
