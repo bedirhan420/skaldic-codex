@@ -302,7 +302,7 @@
             if (narr.current.i !== i) {
               narr.current = { i, done: false };
               const pre = i === 0 ? C.film.title + ". " + (C.film.sub ? C.film.sub.replace(/·/g, ",") + ". " : "") : "";
-              NR.speak(pre + sc.text, speed, () => { if (narr.current.i === i) narr.current.done = true; });
+              NR.play(C.film.id, i, pre + sc.text, speed, () => { if (narr.current.i === i) narr.current.done = true; });
             }
             const endT = sc.start + sc.dur - 0.4;
             if (!narr.current.done && nt > endT && cur <= endT + 0.001) nt = Math.max(cur, endT);
@@ -319,10 +319,11 @@
     }, [playing, speed, C, ap.voice]);
     const play = () => {
       if (t >= C.total - 0.05) { setT(0); narr.current = { i: -1, done: false }; aScene.current = -1; }
-      if (AU) { AU.start(); AU.resume(); if (ap.voice && NR.supported() && !NR.available()) setNoVoice(true); }
+      if (AU) { AU.start(); AU.resume(); NR.resume(); if (ap.voice && NR.supported() && !NR.available()) setNoVoice(true); }
       setStarted(true); setPlaying(true);
     };
-    const pause = () => { setPlaying(false); if (AU) { AU.pause(); if (!narr.current.done) { NR.cancel(); narr.current = { i: -1, done: false }; } } };
+    const pause = () => { setPlaying(false); if (AU) { AU.pause(); if (!narr.current.done && !NR.pause()) narr.current = { i: -1, done: false }; } };
+    useEffect(() => { NR && NR.setRate(speed); }, [speed]);
     const toggle = () => (playing ? pause() : play());
     const seek = (v) => {
       setStarted(true); const nv = clamp(v, 0, C.total);

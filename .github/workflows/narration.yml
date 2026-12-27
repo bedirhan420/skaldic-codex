@@ -1,0 +1,78 @@
+name: Seslendirme üret
+
+# Sahne anlatımlarını yapay zekâ sesiyle MP3'e çevirip depoya ekler.
+# Varsayılan motor Piper (açık kaynak, ücretsiz). Depo ayarlarında AZURE_SPEECH_KEY + AZURE_SPEECH_REGION
+# ya da ELEVENLABS_API_KEY gizli değişkenleri tanımlanırsa daha gerçekçi ticari sesler kullanılır.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "js/data-films.js"
+      - "js/data-myth-stage.js"
+      - "js/data-battles.js"
+      - "js/data-myth.js"
+      - "tools/narration/**"
+      - ".github/workflows/narration.yml"
+  workflow_dispatch:
+    inputs:
+      piper_voice:
+        description: "Piper sesi (tr_TR-fahrettin-medium, tr_TR-fettah-medium, tr_TR-dfki-medium)"
+        default: "tr_TR-fahrettin-medium"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: narration
+  cancel-in-progress: false
+
+jobs:
+  narrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Araçları kur
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install --quiet piper-tts==1.2.0
+
+      - name: Piper ses modelini indir
+        env:
+          VOICE: ${{ github.event.inputs.piper_voice || 'tr_TR-fahrettin-medium' }}
+        run: |
+          SPK=$(echo "$VOICE" | cut -d- -f2); Q=$(echo "$VOICE" | cut -d- -f3)
+          BASE="https://huggingface.co/rhasspy/piper-voices/resolve/main/tr/tr_TR/$SPK/$Q"
+          curl -sSLf -o "$VOICE.onnx" "$BASE/$VOICE.onnx"
+          curl -sSLf -o "$VOICE.onnx.json" "$BASE/$VOICE.onnx.json"
+          echo "PIPER_MODEL=$PWD/$VOICE.onnx" >> "$GITHUB_ENV"
+
+      - name: Metinleri çıkar
+        run: node tools/narration/extract.js > tools/narration/scripts.json
+
+      - name: Sesleri üret
+        env:
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+        run: python tools/narration/synth.py
+
+      - name: Depoya yükle
+        run: |
+          git config user.name "Skaldic Codex"
+          git config user.email "noreply@example.com"
+          git add audio/narr tools/narration/scripts.json
+          if git diff --cached --quiet; then echo "Değişiklik yok"; exit 0; fi
+          git commit -m "Seslendirme dosyaları güncellendi"
+          git pull --rebase origin main
+          git push origin HEAD:main

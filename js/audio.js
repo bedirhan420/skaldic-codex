@@ -254,9 +254,28 @@
   };
   if (synth) { pickVoice(); synth.addEventListener && synth.addEventListener("voiceschanged", pickVoice); }
   let narrToken = 0;
+  // önceden üretilmiş yapay zekâ seslendirmesi (audio/narr/manifest.json)
+  let manifest = null, el = null, mode = null;
+  try { fetch("audio/narr/manifest.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).then((m) => { manifest = m && m.files ? m : null; }).catch(() => {}); } catch (_) {}
+  const fileFor = (film, i) => (manifest && manifest.files[film] && manifest.files[film][String(i)]) || null;
   const Narr = {
-    available: () => !!(synth && (voice || pickVoice())),
-    supported: () => !!synth,
+    available: () => !!manifest || !!(synth && (voice || pickVoice())),
+    supported: () => !!manifest || !!synth,
+    engine: () => (manifest ? manifest.engine : synth ? "browser" : null),
+    play(film, i, text, rate, onDone) {
+      const f = fileFor(film, i);
+      if (!f) { mode = "speech"; return Narr.speak(text, rate, onDone); }
+      Narr.cancel(); mode = "file";
+      const tok = narrToken;
+      el = new Audio(f); el.preload = "auto";
+      el.playbackRate = Math.max(0.5, Math.min(2, rate)); try { el.preservesPitch = true; } catch (_) {}
+      el.volume = Math.min(1, prefs.vol + 0.2);
+      const fin = () => { if (tok === narrToken) { el = null; onDone && onDone(); } };
+      el.onended = fin; el.onerror = () => { if (tok !== narrToken) return; mode = "speech"; Narr.speak(text, rate, onDone); };
+      const p = el.play(); if (p && p.catch) p.catch(() => fin());
+    },
+    setRate(r) { if (el) el.playbackRate = Math.max(0.5, Math.min(2, r)); },
+    setVol(v) { if (el) el.volume = Math.min(1, v + 0.2); },
     speak(text, rate, onDone) {
       if (!synth) { onDone && onDone(); return; }
       synth.cancel();
@@ -276,9 +295,10 @@
       const est = (text.length / 13) / rate + 2;
       setTimeout(() => { if (tok === narrToken && left > 0) { left = 0; onDone && onDone(); } }, est * 1000 * 1.6);
     },
-    pause() { if (synth && synth.speaking) synth.pause(); },
-    resume() { if (synth && synth.paused) synth.resume(); },
-    cancel() { narrToken++; if (synth) synth.cancel(); },
+    // dosya kipinde kaldığı yerden sürer (true döner); tarayıcı sesinde baştan okunması gerekir (false)
+    pause() { if (mode === "file" && el) { el.pause(); return true; } Narr.cancel(); return false; },
+    resume() { if (mode === "file" && el && el.paused) { const p = el.play(); if (p && p.catch) p.catch(() => {}); } },
+    cancel() { narrToken++; if (el) { try { el.pause(); } catch (_) {} el = null; } if (synth) synth.cancel(); },
     speaking: () => !!(synth && (synth.speaking || synth.pending))
   };
 
@@ -292,6 +312,7 @@
       if (k === "music") musicBus.gain.setTargetAtTime(v ? 0.55 : 0, t, 0.3);
       if (k === "sfx") { sfxBus.gain.setTargetAtTime(v ? 0.9 : 0, t, 0.1); ambBus.gain.setTargetAtTime(v ? 0.5 : 0, t, 0.3); }
       if (k === "vol") master.gain.setTargetAtTime(v * 1.8, t, 0.1);
+      if (k === "vol") Narr.setVol(v);
       if (k === "voice" && !v) Narr.cancel();
     },
     start() { return init(); },
@@ -301,7 +322,7 @@
       stopAmb(); ambOf(C, C.scenes[i]).forEach(ambLoop);
     },
     events,
-    pause() { if (!ctx) return; musicBus.gain.setTargetAtTime(0, ctx.currentTime, 0.25); ambBus.gain.setTargetAtTime(0, ctx.currentTime, 0.25); Narr.pause(); },
+    pause() { if (!ctx) return; musicBus.gain.setTargetAtTime(0, ctx.currentTime, 0.25); ambBus.gain.setTargetAtTime(0, ctx.currentTime, 0.25); },
     resume() { if (!ctx) return; if (ctx.state === "suspended") ctx.resume(); musicBus.gain.setTargetAtTime(prefs.music ? 0.55 : 0, ctx.currentTime, 0.4); ambBus.gain.setTargetAtTime(prefs.sfx ? 0.5 : 0, ctx.currentTime, 0.4); },
     stop() { stopMusic(); if (ctx) stopAmb(); Narr.cancel(); },
     finale() { if (!ctx) return; SFX.toll(ctx.currentTime, 0.5); setTimeout(() => stopMusic(), 2500); stopAmb(); },
