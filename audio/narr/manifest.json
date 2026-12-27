@@ -93,6 +93,47 @@
    "6": "audio/narr/mead/6-8163004f3f.mp3",
    "7": "audio/narr/mead/7-903e489498.mp3"
   },
+  "skadi": {
+   "0": "audio/narr/skadi/0-da26ab748b.mp3",
+   "1": "audio/narr/skadi/1-fa233045c5.mp3",
+   "2": "audio/narr/skadi/2-7fb9bcc412.mp3",
+   "3": "audio/narr/skadi/3-058890c3df.mp3",
+   "4": "audio/narr/skadi/4-84ffcd7736.mp3",
+   "5": "audio/narr/skadi/5-f72a3eb199.mp3",
+   "6": "audio/narr/skadi/6-6fa399ae43.mp3",
+   "7": "audio/narr/skadi/7-be39dc072c.mp3"
+  },
+  "sif": {
+   "0": "audio/narr/sif/0-52cdcbd629.mp3",
+   "1": "audio/narr/sif/1-f80e8f59ce.mp3",
+   "2": "audio/narr/sif/2-50ce85cf7d.mp3",
+   "3": "audio/narr/sif/3-d2b108340f.mp3",
+   "4": "audio/narr/sif/4-c619fd2004.mp3",
+   "5": "audio/narr/sif/5-6210a5b119.mp3",
+   "6": "audio/narr/sif/6-1c79ffd211.mp3"
+  },
+  "utgard": {
+   "0": "audio/narr/utgard/0-a9776e8f13.mp3",
+   "1": "audio/narr/utgard/1-474e51d549.mp3",
+   "2": "audio/narr/utgard/2-a6ab5933b0.mp3",
+   "3": "audio/narr/utgard/3-743a70fa46.mp3",
+   "4": "audio/narr/utgard/4-83b15f32b2.mp3",
+   "5": "audio/narr/utgard/5-8eb9d7b9e0.mp3",
+   "6": "audio/narr/utgard/6-119dfdb92d.mp3",
+   "7": "audio/narr/utgard/7-f338d46ce6.mp3",
+   "8": "audio/narr/utgard/8-6b8ed67984.mp3",
+   "9": "audio/narr/utgard/9-236fc3822c.mp3"
+  },
+  "thrym": {
+   "0": "audio/narr/thrym/0-dddb2c4680.mp3",
+   "1": "audio/narr/thrym/1-7d5860a2e9.mp3",
+   "2": "audio/narr/thrym/2-0fb7185091.mp3",
+   "3": "audio/narr/thrym/3-652d7eb348.mp3",
+   "4": "audio/narr/thrym/4-85317250d2.mp3",
+   "5": "audio/narr/thrym/5-0d0cd58b1b.mp3",
+   "6": "audio/narr/thrym/6-e9d7e7922d.mp3",
+   "7": "audio/narr/thrym/7-4710aea22c.mp3"
+  },
   "fenrir_bound": {
    "0": "audio/narr/fenrir_bound/0-977994030e.mp3",
    "1": "audio/narr/fenrir_bound/1-93d9b086bc.mp3",
