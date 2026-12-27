@@ -50,11 +50,17 @@ jobs:
         env:
           VOICE: ${{ github.event.inputs.piper_voice || 'tr_TR-fahrettin-medium' }}
         run: |
-          SPK=$(echo "$VOICE" | cut -d- -f2); Q=$(echo "$VOICE" | cut -d- -f3)
-          BASE="https://huggingface.co/rhasspy/piper-voices/resolve/main/tr/tr_TR/$SPK/$Q"
-          curl -sSLf -o "$VOICE.onnx" "$BASE/$VOICE.onnx"
-          curl -sSLf -o "$VOICE.onnx.json" "$BASE/$VOICE.onnx.json"
-          echo "PIPER_MODEL=$PWD/$VOICE.onnx" >> "$GITHUB_ENV"
+          for V in "$VOICE" tr_TR-fahrettin-medium tr_TR-fettah-medium tr_TR-dfki-medium; do
+            SPK=$(echo "$V" | cut -d- -f2); Q=$(echo "$V" | cut -d- -f3)
+            for REF in main v1.0.0; do
+              BASE="https://huggingface.co/rhasspy/piper-voices/resolve/$REF/tr/tr_TR/$SPK/$Q"
+              if curl -sSLf -o "$V.onnx" "$BASE/$V.onnx" && curl -sSLf -o "$V.onnx.json" "$BASE/$V.onnx.json"; then
+                echo "Ses modeli: $V ($REF)"; echo "PIPER_MODEL=$PWD/$V.onnx" >> "$GITHUB_ENV"; exit 0
+              fi
+              echo "Bulunamadı: $BASE/$V.onnx"
+            done
+          done
+          echo "Hiçbir Türkçe Piper sesi indirilemedi"; exit 1
 
       - name: Metinleri çıkar
         run: node tools/narration/extract.js > tools/narration/scripts.json
