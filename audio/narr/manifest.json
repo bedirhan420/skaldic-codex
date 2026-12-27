@@ -1,0 +1,146 @@
+{
+ "engine": "piper",
+ "voice": "tr_TR-fahrettin-medium",
+ "files": {
+  "lindisfarne793": {
+   "0": "audio/narr/lindisfarne793/0-d834be373b.mp3",
+   "1": "audio/narr/lindisfarne793/1-c1054a9dc3.mp3",
+   "2": "audio/narr/lindisfarne793/2-bf9cb1f975.mp3",
+   "3": "audio/narr/lindisfarne793/3-d2e75df0b3.mp3",
+   "4": "audio/narr/lindisfarne793/4-b1fab251d8.mp3",
+   "5": "audio/narr/lindisfarne793/5-1201bd832a.mp3",
+   "6": "audio/narr/lindisfarne793/6-6c34abad2c.mp3"
+  },
+  "paris845": {
+   "0": "audio/narr/paris845/0-70cddaf089.mp3",
+   "1": "audio/narr/paris845/1-af684906eb.mp3",
+   "2": "audio/narr/paris845/2-c3e0e3e3a7.mp3",
+   "3": "audio/narr/paris845/3-fe92c359aa.mp3",
+   "4": "audio/narr/paris845/4-04371b5c29.mp3",
+   "5": "audio/narr/paris845/5-6e4d9858cb.mp3"
+  },
+  "york866": {
+   "0": "audio/narr/york866/0-0fd85927e5.mp3",
+   "1": "audio/narr/york866/1-bd973cc495.mp3",
+   "2": "audio/narr/york866/2-3523b93a15.mp3",
+   "3": "audio/narr/york866/3-a095eda50a.mp3",
+   "4": "audio/narr/york866/4-f2bc2047c4.mp3",
+   "5": "audio/narr/york866/5-dd1dc3e4b4.mp3",
+   "6": "audio/narr/york866/6-b41d23ac96.mp3"
+  },
+  "hafrsfjord872": {
+   "0": "audio/narr/hafrsfjord872/0-002bdc5cec.mp3",
+   "1": "audio/narr/hafrsfjord872/1-5f32cf7845.mp3",
+   "2": "audio/narr/hafrsfjord872/2-c9ba54ba12.mp3",
+   "3": "audio/narr/hafrsfjord872/3-dd2c6a7f05.mp3",
+   "4": "audio/narr/hafrsfjord872/4-1d5ea6b3d2.mp3",
+   "5": "audio/narr/hafrsfjord872/5-ad71e62e1e.mp3"
+  },
+  "stamford1066": {
+   "0": "audio/narr/stamford1066/0-06a4526632.mp3",
+   "1": "audio/narr/stamford1066/1-916d7170f8.mp3",
+   "2": "audio/narr/stamford1066/2-7773cc1222.mp3",
+   "3": "audio/narr/stamford1066/3-db0a5aa5fa.mp3",
+   "4": "audio/narr/stamford1066/4-cf91cfd95c.mp3",
+   "5": "audio/narr/stamford1066/5-66df6f2314.mp3",
+   "6": "audio/narr/stamford1066/6-0f36fc8189.mp3",
+   "7": "audio/narr/stamford1066/7-9b35a4c805.mp3",
+   "8": "audio/narr/stamford1066/8-b8350ef8a7.mp3",
+   "9": "audio/narr/stamford1066/9-3a2487bf94.mp3",
+   "10": "audio/narr/stamford1066/10-275dd45a02.mp3"
+  },
+  "creation": {
+   "0": "audio/narr/creation/0-cd3b2adebd.mp3",
+   "1": "audio/narr/creation/1-1b54930323.mp3",
+   "2": "audio/narr/creation/2-4ff482f8bb.mp3",
+   "3": "audio/narr/creation/3-23a73864e0.mp3",
+   "4": "audio/narr/creation/4-ebd344c6a6.mp3",
+   "5": "audio/narr/creation/5-22cda223ae.mp3",
+   "6": "audio/narr/creation/6-75124e4356.mp3",
+   "7": "audio/narr/creation/7-95cdfb319d.mp3"
+  },
+  "askr": {
+   "0": "audio/narr/askr/0-ca4d110020.mp3",
+   "1": "audio/narr/askr/1-ff48ad9516.mp3",
+   "2": "audio/narr/askr/2-2efef637b4.mp3",
+   "3": "audio/narr/askr/3-01d222f18d.mp3",
+   "4": "audio/narr/askr/4-01fa3814db.mp3",
+   "5": "audio/narr/askr/5-62aca5f96e.mp3"
+  },
+  "vanir_war": {
+   "0": "audio/narr/vanir_war/0-15996066d4.mp3",
+   "1": "audio/narr/vanir_war/1-483575e593.mp3",
+   "2": "audio/narr/vanir_war/2-a118b81b50.mp3",
+   "3": "audio/narr/vanir_war/3-f11d733cce.mp3",
+   "4": "audio/narr/vanir_war/4-1ae6cfbfac.mp3",
+   "5": "audio/narr/vanir_war/5-859550481a.mp3"
+  },
+  "wall": {
+   "0": "audio/narr/wall/0-4e96c2107a.mp3",
+   "1": "audio/narr/wall/1-d68e758d4a.mp3",
+   "2": "audio/narr/wall/2-243775184b.mp3",
+   "3": "audio/narr/wall/3-868e176697.mp3",
+   "4": "audio/narr/wall/4-4d76bf931a.mp3",
+   "5": "audio/narr/wall/5-2d1115fd4b.mp3"
+  },
+  "mead": {
+   "0": "audio/narr/mead/0-d4d4474577.mp3",
+   "1": "audio/narr/mead/1-7429f7467e.mp3",
+   "2": "audio/narr/mead/2-c83de27109.mp3",
+   "3": "audio/narr/mead/3-d69908529a.mp3",
+   "4": "audio/narr/mead/4-009f2eca7a.mp3",
+   "5": "audio/narr/mead/5-964a752b69.mp3",
+   "6": "audio/narr/mead/6-8163004f3f.mp3",
+   "7": "audio/narr/mead/7-903e489498.mp3"
+  },
+  "fenrir_bound": {
+   "0": "audio/narr/fenrir_bound/0-977994030e.mp3",
+   "1": "audio/narr/fenrir_bound/1-93d9b086bc.mp3",
+   "2": "audio/narr/fenrir_bound/2-dba701f485.mp3",
+   "3": "audio/narr/fenrir_bound/3-4dbad68be1.mp3",
+   "4": "audio/narr/fenrir_bound/4-b51720a975.mp3",
+   "5": "audio/narr/fenrir_bound/5-caed329d30.mp3"
+  },
+  "baldr": {
+   "0": "audio/narr/baldr/0-578c588ca8.mp3",
+   "1": "audio/narr/baldr/1-ee7d68bc6f.mp3",
+   "2": "audio/narr/baldr/2-4c87973012.mp3",
+   "3": "audio/narr/baldr/3-255f4f5968.mp3",
+   "4": "audio/narr/baldr/4-cf2719aa0b.mp3",
+   "5": "audio/narr/baldr/5-06c6346866.mp3",
+   "6": "audio/narr/baldr/6-6ce12e92c3.mp3"
+  },
+  "loki_bound": {
+   "0": "audio/narr/loki_bound/0-339dff0502.mp3",
+   "1": "audio/narr/loki_bound/1-a93e452690.mp3",
+   "2": "audio/narr/loki_bound/2-7eb0103ee8.mp3",
+   "3": "audio/narr/loki_bound/3-41e5b13760.mp3",
+   "4": "audio/narr/loki_bound/4-dd7b59d3fe.mp3",
+   "5": "audio/narr/loki_bound/5-9cb6898a21.mp3"
+  },
+  "fimbul": {
+   "0": "audio/narr/fimbul/0-bebc2d543e.mp3",
+   "1": "audio/narr/fimbul/1-380f408260.mp3",
+   "2": "audio/narr/fimbul/2-390dfb4e82.mp3",
+   "3": "audio/narr/fimbul/3-81e68107b9.mp3"
+  },
+  "ragnarok": {
+   "0": "audio/narr/ragnarok/0-18ae76367c.mp3",
+   "1": "audio/narr/ragnarok/1-1c0025fef2.mp3",
+   "2": "audio/narr/ragnarok/2-50748cd497.mp3",
+   "3": "audio/narr/ragnarok/3-78f5d826dd.mp3",
+   "4": "audio/narr/ragnarok/4-620fccb60c.mp3",
+   "5": "audio/narr/ragnarok/5-6b68df7baa.mp3",
+   "6": "audio/narr/ragnarok/6-ffac1eb1cc.mp3",
+   "7": "audio/narr/ragnarok/7-c622478d14.mp3"
+  },
+  "rebirth": {
+   "0": "audio/narr/rebirth/0-143ed6af30.mp3",
+   "1": "audio/narr/rebirth/1-79c0b5213f.mp3",
+   "2": "audio/narr/rebirth/2-0059fd1ee2.mp3",
+   "3": "audio/narr/rebirth/3-5557ad5a73.mp3",
+   "4": "audio/narr/rebirth/4-9c59568021.mp3",
+   "5": "audio/narr/rebirth/5-b1f26e4a67.mp3"
+  }
+ }
+}
