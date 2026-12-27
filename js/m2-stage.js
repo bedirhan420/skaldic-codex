@@ -26,7 +26,15 @@
     drill: () => html`<g><path d="M0,10 L0,-40" stroke="#8d9096" strokeWidth="4" /><path d="M-4,-30 L4,-34 M-4,-22 L4,-26 M-4,-14 L4,-18" stroke="#3d3f44" strokeWidth="1.4" /></g>`,
     net: () => html`<g><path d="M0,0 L-26,-40 L26,-40 Z" fill="none" stroke="#c9b58a" strokeWidth="1.4" /><path d="M-13,-20 H13 M-20,-30 H20 M0,0 V-40 M-8,-40 L0,0 L8,-40" stroke="#c9b58a" strokeWidth="1" /></g>`,
     ribbon: () => html`<g><path d="M0,0 C10,-10 -10,-20 4,-34 C14,-44 -6,-50 2,-60" fill="none" stroke="#f1e6c8" strokeWidth="3" opacity=".9" /></g>`,
-    stone: () => html`<g><ellipse cx="0" cy="-4" rx="7" ry="6" fill="#8d8a80" stroke="#4f4c47" /></g>`
+    stone: () => html`<g><ellipse cx="0" cy="-4" rx="7" ry="6" fill="#8d8a80" stroke="#4f4c47" /></g>`,
+    ring: () => html`<g><circle cx="0" cy="-6" r="7" fill="none" stroke="#e3c46b" strokeWidth="3.4" /><circle cx="0" cy="-6" r="7" fill="none" stroke="#fff2b0" strokeWidth="1" opacity=".7" /></g>`,
+    goldhair: (c, now) => html`<g fill="none" stroke="#e8c04a" strokeWidth="2.4" strokeLinecap="round">${[-6, -2, 2, 6].map((x, i) => html`<path key=${i} d=${`M${x * 0.4},0 C${x},-14 ${x * 1.6 + 3 * Math.sin(now * 3 + i)},-28 ${x * 1.2},-44`} />`)}</g>`,
+    scissors: () => html`<g stroke="#b9bcc2" strokeWidth="2.4" strokeLinecap="round"><path d="M-4,0 L4,-24 M4,0 L-4,-24" /><circle cx="-4" cy="3" r="3" fill="none" /><circle cx="4" cy="3" r="3" fill="none" /></g>`,
+    tongs: () => html`<g stroke="#4f4c47" strokeWidth="2.6" strokeLinecap="round"><path d="M-2,6 L0,-30 M2,6 L4,-30" /><rect x="-3" y="-38" width="10" height="8" fill="#e8752e" stroke="none" /></g>`,
+    leash: () => html`<g><path d="M0,0 C10,-10 -8,-20 6,-34" fill="none" stroke="#d6b56a" strokeWidth="2.6" /></g>`,
+    rope: () => html`<g><path d="M0,0 L40,6" stroke="#b08a5a" strokeWidth="3" /></g>`,
+    bow: () => html`<g><path d="M0,10 Q-16,-20 0,-50" fill="none" stroke="#6b4a2e" strokeWidth="3" /><path d="M0,10 L0,-50" stroke="#e9dcc0" strokeWidth="1" /></g>`,
+    hornbig: () => html`<g><path d="M0,4 C24,-6 60,-14 110,-22" fill="none" stroke="#e8dcc0" strokeWidth="10" strokeLinecap="round" /><path d="M0,4 C24,-6 60,-14 110,-22" fill="none" stroke="#b08a2e" strokeWidth="10" strokeDasharray="3 12" /></g>`
   };
 
   // ───────────── İnsan / dev figürü ─────────────
@@ -49,6 +57,13 @@
       case "weep": return { F: [120, 130], B: [118, 130] };
       case "bound": return { F: [-30, 10], B: [-36, 10] };
       case "swallowed": return { F: [150, 0], B: [150, 0] };
+      case "eat": return { F: [62 + 18 * Math.sin(now * 9), 118], B: [70, 60] };
+      case "drink": return { F: [80, 100], B: [70, 80] };
+      case "laugh": return { F: [40 + 10 * Math.sin(now * 12), 100], B: [36, 100] };
+      case "lift": return { F: [170 + 4 * Math.sin(now * 20), 0], B: [170 - 4 * Math.sin(now * 20), 0] };
+      case "wrestle": return { F: [95, 30], B: [88, 40] };
+      case "search": return { F: [70 + 30 * Math.sin(now * 3), 20], B: [-40, 10] };
+      case "angry": return { F: [40, 110], B: [40, 110] };
       default: return { F: [8 + 2 * Math.sin(now * 1.3), 12], B: [-6, 12] };
     }
   };
@@ -63,13 +78,13 @@
     const skin = a.skin || "#e4bf98", tunic = a.tunic || "#7a5a3a", cloak = a.cloak, pants = a.pants || shade(tunic, 0.6), dark = "#1f1812";
     let dy = 0, legs;
     const bob = (pose === "walk" || pose === "run") && moving ? Math.abs(Math.sin(ph)) * -3 : 0;
-    if (pose === "kneel") { dy = 26; legs = [[52, 40], [-70, 38]]; }
+    if (pose === "kneel" || pose === "kneel1") { dy = 26; legs = [[52, 40], [-70, 38]]; }
     else if (pose === "sit") { dy = 30; legs = [[86, 44], [80, 44]]; }
     else if ((pose === "walk" || pose === "run") && (moving || pose === "run")) { const amp = pose === "run" ? 34 : 24; legs = [[amp * Math.sin(ph), 58], [-amp * Math.sin(ph), 58]]; }
     else if (pose === "strike" || pose === "throw") legs = [[16, 59], [-18, 59]];
     else legs = [[5, 58], [-5, 58]];
     const hip = [0, -58 + dy + bob], sh = [0, -100 + dy + bob], hc = [2, -114 + dy + bob];
-    const lean = pose === "cower" ? -12 : pose === "strike" ? 6 : pose === "weep" ? 10 : pose === "kneel" ? 6 : 0;
+    const lean = pose === "cower" ? -12 : pose === "strike" ? 6 : pose === "weep" ? 10 : pose === "kneel" ? 6 : pose === "wrestle" ? 16 : pose === "laugh" ? -6 + 3 * Math.sin(now * 12) : pose === "lift" ? -4 : 0;
     const arms = armPose(pose, age, now, ph, moving);
     const aB = limb([sh[0] - 2, sh[1] + 3], arms.B[0], arms.B[1], 23, 22);
     const aF = limb([sh[0] + 2, sh[1] + 3], arms.F[0], arms.F[1], 23, 22);
@@ -86,7 +101,7 @@
     head.push(html`<path key="n" d=${`M${hc[0] + 11},${hc[1] - 1} l4,4 l-4,1`} fill=${skin} stroke=${shade(skin, 0.7)} strokeWidth=".8" />`);
     if (a.hair) head.push(html`<path key="hr" d=${`M${hc[0] - 12},${hc[1] + 2} A12,12 0 0 1 ${hc[0] + 9},${hc[1] - 8} L${hc[0] - 2},${hc[1] - 4} Z`} fill=${a.hair} />`);
     if (a.beard) head.push(html`<path key="b" d=${`M${hc[0] + 9},${hc[1] + 3} Q${hc[0] + 8},${hc[1] + (a.beard === "long" ? 30 : 18)} ${hc[0] - 2},${hc[1] + (a.beard === "long" ? 26 : 14)} Q${hc[0] - 6},${hc[1] + 8} ${hc[0] - 6},${hc[1] + 4} Z`} fill=${a.beardc || a.hair || "#8a6a4a"} />`);
-    const eyeClosed = pose === "weep" || st.dead;
+    const eyeClosed = pose === "weep" || pose === "sleep" || pose === "laugh" || st.dead;
     if (a.eye === "patch") { head.push(html`<path key="ep" d=${`M${hc[0] - 10},${hc[1] - 7} L${hc[0] + 12},${hc[1] - 2}`} stroke="#1a1410" strokeWidth="1.4" />`); head.push(html`<ellipse key="e" cx=${hc[0] + 6} cy=${hc[1] - 2} rx="3.4" ry="2.6" fill="#1a1410" />`); }
     else if (a.eye === "blind") head.push(html`<path key="e" d=${`M${hc[0] + 3},${hc[1] - 2} h6`} stroke="#1a1410" strokeWidth="1.6" />`);
     else head.push(eyeClosed ? html`<path key="e" d=${`M${hc[0] + 4},${hc[1] - 2} q3,2 6,0`} stroke="#1a1410" strokeWidth="1.3" fill="none" />` : html`<circle key="e" cx=${hc[0] + 6} cy=${hc[1] - 2} r=${a.eyeglow ? 2.4 : 1.8} fill=${a.eyeglow || "#1a1410"} />`);
@@ -96,6 +111,7 @@
     if (a.hat === "hood") head.push(html`<path key="hat" d=${`M${hc[0] - 15},${hc[1] + 10} Q${hc[0] - 18},${hc[1] - 18} ${hc[0] + 2},${hc[1] - 16} Q${hc[0] + 16},${hc[1] - 14} ${hc[0] + 12},${hc[1] - 4} L${hc[0] - 2},${hc[1] - 6} Q${hc[0] - 8},${hc[1] + 2} ${hc[0] - 6},${hc[1] + 14} Z`} fill=${a.hatc || cloak || "#3b2a40"} />`);
     if (a.hat === "crown") head.push(html`<path key="hat" d=${`M${hc[0] - 11},${hc[1] - 8} L${hc[0] - 11},${hc[1] - 18} L${hc[0] - 5},${hc[1] - 12} L${hc[0]},${hc[1] - 20} L${hc[0] + 5},${hc[1] - 12} L${hc[0] + 11},${hc[1] - 18} L${hc[0] + 11},${hc[1] - 8} Z`} fill="#d9b13a" stroke="#7a5d14" strokeWidth=".8" />`);
     if (a.hat === "flame") head.push(html`<path key="hat" d=${`M${hc[0] - 12},${hc[1] - 4} Q${hc[0] - 16},${hc[1] - 26 - 4 * Math.sin(now * 9)} ${hc[0] - 2},${hc[1] - 34} Q${hc[0] + 2},${hc[1] - 22} ${hc[0] + 6},${hc[1] - 36 - 4 * Math.cos(now * 7)} Q${hc[0] + 16},${hc[1] - 18} ${hc[0] + 12},${hc[1] - 4} Z`} fill="#f08a2c" opacity=".9" />`);
+    if (st.veil || a.hat === "veil") head.push(html`<path key="veil" d=${`M${hc[0] - 15},${hc[1] + 26} Q${hc[0] - 20},${hc[1] - 22} ${hc[0] + 2},${hc[1] - 18} Q${hc[0] + 22},${hc[1] - 16} ${hc[0] + 17},${hc[1] + 24} Z`} fill="#f4efe6" opacity=".82" stroke="#d6cdb8" strokeWidth=".8" />`);
     if (a.horns) head.push(html`<path key="hn" d=${`M${hc[0] - 6},${hc[1] - 10} q-8,-10 -2,-20 M${hc[0] + 6},${hc[1] - 11} q8,-10 2,-20`} stroke="#e3d6b8" strokeWidth="3.5" fill="none" strokeLinecap="round" />`);
     if (a.tears) head.push(html`<g key="tr" fill="#9fd0e8">${[0, 1].map((k) => { const q = (now * 1.6 + k * 0.5) % 1; return html`<circle key=${k} cx=${hc[0] + 7} cy=${hc[1] + 2 + q * 16} r="1.6" opacity=${1 - q} />`; })}</g>`);
     return html`<g transform=${`rotate(${lean} 0 ${hip[1]})`}>
@@ -107,6 +123,7 @@
       <path d=${`M${hip[0] - 15},${hip[1] - 4} H${hip[0] + 15}`} stroke=${a.belt || "#3d2a1a"} strokeWidth="3" />
       ${a.trim ? html`<path d=${`M${hip[0] - (a.dress ? 22 : 17)},${hem + dy + bob - 2} H${hip[0] + (a.dress ? 22 : 17)}`} stroke=${a.trim} strokeWidth="3" />` : null}
       ${head}
+      ${a.necklace || st.necklace ? html`<path d=${`M${sh[0] - 9},${sh[1] + 1} Q${sh[0]},${sh[1] + 14} ${sh[0] + 10},${sh[1] + 1}`} fill="none" stroke="#e3c46b" strokeWidth="3" strokeDasharray="2.5 2" />` : null}
       ${armEl(aF, "af", false)}
       ${itemEl}
     </g>`;
@@ -117,7 +134,7 @@
     const pose = st.pose, ph = st.ph, moving = st.moving, age = st.age;
     const c = a.c || "#5a4d44", dk = shade(c, 0.6), lt = shade(c, 1.25);
     const kind = a.kind, run = pose === "run" || (moving && pose === "walk");
-    const L = kind === "horse" ? 54 : kind === "cow" ? 50 : 50, by = kind === "horse" ? -62 : kind === "cow" ? -50 : -46;
+    const L = kind === "horse" ? 54 : kind === "cat" || kind === "goat" ? 38 : 50, by = kind === "horse" ? -62 : kind === "cow" ? -50 : kind === "goat" ? -44 : kind === "boar" ? -38 : -46;
     const lie = pose === "lie" || pose === "bound";
     const body = [0, lie ? by + 22 : by + (run ? Math.abs(Math.sin(ph)) * -4 : 0)];
     const nLegs = a.legs || 4, legs = [];
@@ -148,6 +165,20 @@
         <circle cx="6" cy="-4" r="2" fill="#1a1410" />
         ${pose === "lick" ? html`<path d=${`M28,8 q6,${6 + 4 * Math.sin(now * 8)} 2,10`} fill="#d46a7a" />` : null}
       </g>`;
+    else if (kind === "cat") headEl = html`<g transform=${`translate(${hx - 6},${hy - 4}) rotate(${headUp})`}>
+        <path d="M-12,-8 L-10,-24 L-2,-12 Z M4,-12 L12,-24 L13,-8 Z" fill=${c} stroke=${dk} />
+        <circle cx="0" cy="0" r="15" fill=${c} stroke=${dk} />
+        <circle cx="6" cy="-3" r="2.6" fill="#a8d64a" /><path d="M14,2 l12,-2 M14,5 l12,2" stroke="#e9dcc0" strokeWidth=".8" />
+      </g>`;
+    else if (kind === "goat") headEl = html`<g transform=${`translate(${hx},${hy - 6}) rotate(${headUp})`}>
+        <path d="M-2,-10 C-14,-26 -24,-18 -18,-8" fill="none" stroke="#8a7a5a" strokeWidth="4" strokeLinecap="round" />
+        <path d="M-8,-10 L22,-2 L20,8 L-6,8 Z" fill=${c} stroke=${dk} />
+        <path d="M12,8 l-2,12 l6,-4 z" fill=${dk} /><circle cx="4" cy="-3" r="1.8" fill="#1a1410" />
+      </g>`;
+    else if (kind === "boar") headEl = html`<g transform=${`translate(${hx - 4},${hy + 4}) rotate(${headUp})`}>
+        <path d="M-10,-14 L22,-4 L26,8 L-10,10 Z" fill=${c} stroke=${dk} /><ellipse cx="26" cy="2" rx="5" ry="7" fill=${shade(c, 0.8)} />
+        <path d="M18,8 q6,-2 6,-10" stroke="#f4efe6" strokeWidth="2.6" fill="none" /><circle cx="6" cy="-4" r="2" fill="#1a1410" /><path d="M-6,-14 l4,-8 l4,8" fill=${dk} />
+      </g>`;
     else headEl = html`<g transform=${`translate(${hx},${hy}) rotate(${headUp - 20})`}>
         <path d="M-4,-14 L-2,-26 L4,-14 Z" fill=${dk} />
         <path d="M-10,-12 Q8,-18 34,0 Q36,10 26,10 Q6,6 -10,8 Z" fill=${c} stroke=${dk} />
@@ -158,6 +189,9 @@
     const tailW = Math.sin(now * 3) * 6 + (run ? 10 : 0);
     const tail = kind === "horse" ? html`<path d=${`M-50,${body[1] - 6} q-18,${10 + tailW} -14,${36}`} stroke=${a.mane || dk} strokeWidth="7" fill="none" strokeLinecap="round" />`
       : kind === "cow" ? html`<path d=${`M-48,${body[1] - 6} q-8,${10 + tailW} -6,${30}`} stroke=${dk} strokeWidth="3" fill="none" />`
+      : kind === "cat" ? html`<path d=${`M-36,${body[1] - 4} q-26,${-20 + tailW} -14,${-46}`} stroke=${c} strokeWidth="8" fill="none" strokeLinecap="round" />`
+      : kind === "goat" ? html`<path d=${`M-36,${body[1] - 8} l-8,-8`} stroke=${dk} strokeWidth="5" strokeLinecap="round" />`
+      : kind === "boar" ? html`<path d=${`M-48,${body[1] - 4} q-8,-6 -4,-12`} stroke=${dk} strokeWidth="2.4" fill="none" />`
       : html`<path d=${`M-46,${body[1] - 6} q-24,${-10 + tailW} -38,${8}`} stroke=${c} strokeWidth="10" fill="none" strokeLinecap="round" />`;
     const spots = kind === "cow" ? html`<g fill="#d9d0bc" opacity=".8"><ellipse cx="-14" cy=${body[1] - 4} rx="10" ry="7" /><ellipse cx="18" cy=${body[1] + 4} rx="8" ry="6" /></g>` : null;
     const chains = pose === "bound" ? html`<g stroke="#c9c2ae" strokeWidth="2.4" fill="none" strokeDasharray="5 3"><path d=${`M-40,${body[1] - 10} Q0,${body[1] - 30} 40,${body[1] - 10}`} /><path d=${`M-30,${body[1] + 14} Q0,${body[1] + 4} 30,${body[1] + 14}`} /></g>` : null;
@@ -166,6 +200,7 @@
       ${neck}
       <ellipse cx=${body[0]} cy=${body[1]} rx=${L} ry=${kind === "horse" ? 20 : kind === "cow" ? 24 : 19} fill=${c} stroke=${dk} strokeWidth="1.2" />
       ${kind === "wolf" ? html`<path d=${`M-20,${body[1] - 18} Q10,${body[1] - 28} 40,${body[1] - 14}`} stroke=${lt} strokeWidth="5" fill="none" opacity=".5" />` : null}
+      ${kind === "boar" ? html`<path d=${`M-40,${body[1] - 16} Q0,${body[1] - 34} 40,${body[1] - 16}`} stroke=${a.bristle || dk} strokeWidth="6" fill="none" strokeDasharray="3 2" />` : null}
       ${spots}${mane}
       ${legs.filter((_, i) => (nLegs === 8 ? i < 4 : i < 2))}
       ${headEl}${chains}
@@ -296,6 +331,17 @@
     throne: (p) => html`<g transform=${`translate(${p.x},${p.y})`}><rect x="-26" y="-50" width="52" height="10" fill="#6b4a2e" /><rect x="-26" y="-110" width="10" height="110" fill="#6b4a2e" /><rect x="16" y="-60" width="10" height="60" fill="#6b4a2e" /><rect x="-24" y="-40" width="6" height="40" fill="#4a3220" /></g>`,
     gate: (p) => html`<g transform=${`translate(${p.x},${p.y})`}><rect x="-50" y="-140" width="16" height="140" fill="#2a2630" /><rect x="34" y="-140" width="16" height="140" fill="#2a2630" /><path d="M-50,-140 Q0,-180 50,-140" stroke="#2a2630" strokeWidth="14" fill="none" /><g stroke="#3d3846" strokeWidth="5">${[-22, -6, 10, 26].map((x) => html`<path key=${x} d=${`M${x},-140 V0`} />`)}</g></g>`,
     bridge: (p) => html`<g><path d=${`M${p.x0},${p.y} Q${(p.x0 + p.x1) / 2},${p.y - 60} ${p.x1},${p.y}`} stroke="#c9b58a" strokeWidth="10" fill="none" /><path d=${`M${p.x0},${p.y - 20} Q${(p.x0 + p.x1) / 2},${p.y - 80} ${p.x1},${p.y - 20}`} stroke="#e3c46b" strokeWidth="3" fill="none" /></g>`,
+    forge: (p, now) => html`<g transform=${`translate(${p.x},${p.y})`}>
+        <path d="M-90,0 L-90,-60 L-30,-60 L-30,0 Z" fill="#4a4540" stroke="#2a2622" strokeWidth="2" />${fireEl(-60, -60, 1.6, now)}
+        <path d="M20,0 L28,-22 L60,-22 L70,-36 L-4,-36 L10,-22 L14,0 Z" fill="#3d3f44" stroke="#1a1b1e" strokeWidth="1.5" />
+        <path d=${`M-30,-40 L-10,${-46 + 4 * Math.sin(now * 4)} L-10,${-26 - 4 * Math.sin(now * 4)} Z`} fill="#6b4a2e" />
+      </g>`,
+    curtain: (p, now) => html`<g><rect x=${p.x0} y=${p.y0} width=${p.x1 - p.x0} height=${p.y1 - p.y0} fill=${p.c || "#7a2b2b"} /><g stroke=${shade(p.c || "#7a2b2b", 0.7)} strokeWidth="3">${Array.from({ length: Math.floor((p.x1 - p.x0) / 30) }, (_, i) => html`<path key=${i} d=${`M${p.x0 + 15 + i * 30 + 2 * Math.sin(now + i)},${p.y0} V${p.y1}`} />`)}</g><path d=${`M${p.x0 - 10},${p.y0} H${p.x1 + 10}`} stroke="#4a3220" strokeWidth="8" /></g>`,
+    glove: (p) => html`<g transform=${`translate(${p.x},${p.y}) scale(${p.s || 1})`}><path d="M-180,0 L-170,-170 Q-160,-200 -120,-200 L120,-200 Q170,-200 170,-150 L180,0 Z" fill="#8a6a4a" stroke="#4a3220" strokeWidth="3" /><path d="M180,-60 Q260,-70 260,-130 Q250,-170 210,-150 L170,-120" fill="#8a6a4a" stroke="#4a3220" strokeWidth="3" /><path d="M-60,0 Q-60,-110 0,-115 Q60,-110 60,0 Z" fill="#1a1410" /><path d="M-140,-200 V-240 M-80,-200 V-245 M-20,-200 V-245 M40,-200 V-240" stroke="#8a6a4a" strokeWidth="34" strokeLinecap="round" /></g>`,
+    trough: (p) => html`<g transform=${`translate(${p.x},${p.y})`}><path d=${`M${-(p.w || 300) / 2},-30 L${(p.w || 300) / 2},-30 L${(p.w || 300) / 2 - 12},0 L${-(p.w || 300) / 2 + 12},0 Z`} fill="#6b4a2e" stroke="#2c1d10" strokeWidth="2" />${p.full !== false ? html`<g fill="#b0603a">${Array.from({ length: Math.floor((p.w || 300) / 30) }, (_, i) => html`<ellipse key=${i} cx=${-(p.w || 300) / 2 + 22 + i * 30} cy="-32" rx="12" ry="7" />`)}</g>` : null}</g>`,
+    castle: (p) => html`<g transform=${`translate(${p.x},${p.y}) scale(${p.s || 1})`}><rect x="-260" y="-300" width="520" height="300" fill="#4a4e58" stroke="#22252c" strokeWidth="3" /><g fill="#4a4e58" stroke="#22252c" strokeWidth="3">${[-260, -150, -40, 70, 180].map((x) => html`<rect key=${x} x=${x} y="-330" width="80" height="34" />`)}</g><path d="M-70,0 L-70,-160 Q0,-220 70,-160 L70,0 Z" fill="#14161b" /><rect x="-300" y="-420" width="80" height="420" fill="#40444e" stroke="#22252c" strokeWidth="3" /><rect x="220" y="-420" width="80" height="420" fill="#40444e" stroke="#22252c" strokeWidth="3" /></g>`,
+    bed: (p) => html`<g transform=${`translate(${p.x},${p.y})`}><rect x="-80" y="-24" width="160" height="24" fill="#6b4a2e" stroke="#2c1d10" /><rect x="-76" y="-34" width="152" height="12" rx="6" fill="#d8c8a0" /><rect x="-84" y="-50" width="10" height="50" fill="#4a3220" /></g>`,
+    mound: (p) => html`<path d=${`M${p.x - (p.w || 120)},${p.y} Q${p.x},${p.y - (p.h || 70) * 2} ${p.x + (p.w || 120)},${p.y} Z`} fill=${p.c || "#5a6a3a"} stroke="#3a4424" strokeWidth="2" />`,
     flood: (p, now, u) => { const y = lerp(p.y0, p.y1, ease(clamp((u - p.t0) / (p.t1 - p.t0)))); return html`<g><rect x="-600" y=${y} width="2400" height="900" fill=${p.c || "#3f6a7a"} opacity=${p.a || 1} /><g stroke=${shade(p.c || "#3f6a7a", 1.4)} strokeWidth="2.4" fill="none" opacity=".6">${Array.from({ length: 14 }, (_, i) => html`<path key=${i} d=${`M${-300 + i * 120 + ((now * 25) % 120)},${y + 6 + (i % 3) * 14} q14,-6 28,0`} />`)}</g></g>`; },
     ice: (p) => html`<path d=${p.d} fill="#dce8ee" stroke="#9fb7c3" strokeWidth="2" />`,
     lava: (p, now) => html`<g><path d=${p.d} fill="#a8401c" /><path d=${p.d} fill="#f08a2c" opacity=${0.25 + 0.15 * Math.sin(now * 2)} transform="translate(0,14)" /></g>`
@@ -306,7 +352,7 @@
   }
 
   // ───────────── Derleme ─────────────
-  const norm = (k) => { const o = k[4] || {}; return { t: k[0], x: k[1], y: k[2], pose: k[3] || "stand", f: o.f, s: o.s, o: o.o, item: o.item, rot: o.rot, dead: o.dead, tears: o.tears }; };
+  const norm = (k) => { const o = k[4] || {}; return { t: k[0], x: k[1], y: k[2], pose: k[3] || "stand", f: o.f, s: o.s, o: o.o, item: o.item, rot: o.rot, dead: o.dead, tears: o.tears, veil: o.veil }; };
   const compile = (film) => {
     let t = 0;
     const scenes = film.scenes.map((sc) => {
@@ -341,7 +387,7 @@
     }
     if (u < keys[0].t) { x = keys[0].x; y = keys[0].y; }
     const age = Math.max(0, (u - a.t) * dur);
-    return { x, y, s, o, f, pose: a.pose, age, moving, item: a.item, rot: a.rot, dead: a.dead, tears: a.tears };
+    return { x, y, s, o, f, pose: a.pose, age, moving, item: a.item, rot: a.rot, dead: a.dead, tears: a.tears, veil: a.veil };
   };
 
   // efektler
@@ -350,7 +396,7 @@
     words.forEach((w) => { if ((cur + " " + w).trim().length > 26) { lines.push(cur.trim()); cur = w; } else cur += " " + w; });
     if (cur.trim()) lines.push(cur.trim());
     const w = Math.max(...lines.map((l) => l.length)) * 7.6 + 24, h = lines.length * 18 + 14;
-    const bx = clamp(x - w / 2, 8, SW - w - 8), by = Math.max(8, y - h - 18);
+    const bx = clamp(x - w / 2, 8, SW - w - 8), by = Math.max(bx < 560 ? 124 : 8, y - h - 18);
     return html`<g key=${key} opacity=${op}>
       <path d=${`M${bx + 8},${by} H${bx + w - 8} Q${bx + w},${by} ${bx + w},${by + 8} V${by + h - 8} Q${bx + w},${by + h} ${bx + w - 8},${by + h} H${clamp(x + 10, bx + 20, bx + w - 10)} L${x},${by + h + 14} L${clamp(x - 6, bx + 10, bx + w - 24)},${by + h} H${bx + 8} Q${bx},${by + h} ${bx},${by + h - 8} V${by + 8} Q${bx},${by} ${bx + 8},${by} Z`} fill="#f4efe6" stroke="#1a1410" strokeWidth="1.6" />
       ${lines.map((l, i) => html`<text key=${i} x=${bx + w / 2} y=${by + 21 + i * 18} textAnchor="middle" className="st-say">${l}</text>`)}
@@ -372,7 +418,7 @@
       const a = film.cast[id]; if (!a || st.o <= 0.01) return null;
       const fn = DRAW[a.type || "human"];
       const ph = st.moving ? st.x * 0.07 * (a.type === "beast" ? 0.8 : 1) : st.pose === "run" || st.pose === "walk" ? now * 8 : 0;
-      const fall = st.pose === "fall" ? -88 * ease(clamp(st.age / 0.7)) : st.pose === "dead" || st.dead ? -88 : st.pose === "writhe" ? -88 + 5 * Math.sin(now * 9) : 0;
+      const fall = st.pose === "fall" ? -88 * ease(clamp(st.age / 0.7)) : st.pose === "dead" || st.dead || st.pose === "sleep" ? -88 : st.pose === "writhe" ? -88 + 5 * Math.sin(now * 9) : st.pose === "kneel1" ? 0 : 0;
       const sc2 = st.s * (a.h || 1);
       const inner = fn(a, { ...st, ph, dead: st.dead || st.pose === "dead" || st.pose === "fall" ? true : false, tears: st.tears || a.tears }, now);
       return html`<g key=${id} opacity=${st.o} transform=${`translate(${st.x.toFixed(1)},${st.y.toFixed(1)}) scale(${(st.f * sc2).toFixed(3)},${sc2.toFixed(3)}) rotate(${fall + (st.rot || 0)})`}>

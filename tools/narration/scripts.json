@@ -497,6 +497,237 @@
   "id": "903e489498"
  },
  {
+  "film": "skadi",
+  "i": 0,
+  "text": "Skaði'nin Evliliği. Skaði ok Njǫrðr. Æsir, dev Þjazi'yi öldürmüştür. Kızı Skaði miğferini ve zırhını kuşanır, silahlarını alır ve babasının öcünü almak için Ásgarðr'a gelir.",
+  "say": "Skadi'nin Evliliği. Skadi ok Niyord. Esir, dev Tyatsi'yi öldürmüştür. Kızı Skadi miğferini ve zırhını kuşanır, silahlarını alır ve babasının öcünü almak için Asgard'a gelir.",
+  "id": "da26ab748b"
+ },
+ {
+  "film": "skadi",
+  "i": 1,
+  "text": "Tanrılar ona uzlaşma önerir. Skaði içlerinden birini koca olarak seçebilecektir, ama yalnızca ayaklarına bakarak. Ayrıca tanrılar onu güldürmeyi de üstlenir.",
+  "say": "Tanrılar ona uzlaşma önerir. Skadi içlerinden birini koca olarak seçebilecektir, ama yalnızca ayaklarına bakarak. Ayrıca tanrılar onu güldürmeyi de üstlenir.",
+  "id": "fa233045c5"
+ },
+ {
+  "film": "skadi",
+  "i": 2,
+  "text": "Tanrılar bir perdenin arkasında durur; Skaði yalnızca ayaklarını görebilir. En güzel ayakları seçer ve onların Baldr'ın olduğunu düşünür, çünkü Baldr'da çirkin bir yer olamaz.",
+  "say": "Tanrılar bir perdenin arkasında durur; Skadi yalnızca ayaklarını görebilir. En güzel ayakları seçer ve onların Baldur'un olduğunu düşünür, çünkü Baldur'da çirkin bir yer olamaz.",
+  "id": "7fb9bcc412"
+ },
+ {
+  "film": "skadi",
+  "i": 3,
+  "text": "Perde kalkınca seçtiği kişinin Baldr değil, denizlerin ve gemilerin tanrısı Njǫrðr olduğu ortaya çıkar.",
+  "say": "Perde kalkınca seçtiği kişinin Baldur değil, denizlerin ve gemilerin tanrısı Niyord olduğu ortaya çıkar.",
+  "id": "058890c3df"
+ },
+ {
+  "film": "skadi",
+  "i": 4,
+  "text": "Uzlaşmanın son koşulu Skaði'yi güldürmektir. Loki bir ipin bir ucunu keçinin sakalına, öbür ucunu kendine bağlar; ikisi de bağıra çağıra çekişir. Sonunda Loki Skaði'nin kucağına düşer ve Skaði güler. Odin de Þjazi'nin gözlerini göğe atar ve onları iki yıldıza çevirir.",
+  "say": "Uzlaşmanın son koşulu Skadi'yi güldürmektir. Loki bir ipin bir ucunu keçinin sakalına, öbür ucunu kendine bağlar; ikisi de bağıra çağıra çekişir. Sonunda Loki Skadi'nin kucağına düşer ve Skadi güler. Odin de Tyatsi'nin gözlerini göğe atar ve onları iki yıldıza çevirir.",
+  "id": "84ffcd7736"
+ },
+ {
+  "film": "skadi",
+  "i": 5,
+  "text": "Önce Skaði'nin dağlardaki yurdu Þrymheimr'da dokuz gece kalırlar. Njǫrðr kurtların ulumasına dayanamaz.",
+  "say": "Önce Skadi'nin dağlardaki yurdu Trimheym'de dokuz gece kalırlar. Niyord kurtların ulumasına dayanamaz.",
+  "id": "f72a3eb199"
+ },
+ {
+  "film": "skadi",
+  "i": 6,
+  "text": "Sonra Njǫrðr'ün denizdeki yurdu Nóatún'da dokuz gece kalırlar. Bu kez Skaði, sabahları denizden gelen martı çığlıklarından uyuyamaz.",
+  "say": "Sonra Niyord'un denizdeki yurdu Noatun'da dokuz gece kalırlar. Bu kez Skadi, sabahları denizden gelen martı çığlıklarından uyuyamaz.",
+  "id": "6fa399ae43"
+ },
+ {
+  "film": "skadi",
+  "i": 7,
+  "text": "Sonunda ayrılırlar. Skaði dağlarına döner; kayaklarla dolaşır ve yayıyla avlanır. Bu yüzden ona kayak tanrıçası, öndurdís denir.",
+  "say": "Sonunda ayrılırlar. Skadi dağlarına döner; kayaklarla dolaşır ve yayıyla avlanır. Bu yüzden ona kayak tanrıçası, öndurdis denir.",
+  "id": "be39dc072c"
+ },
+ {
+  "film": "sif",
+  "i": 0,
+  "text": "Sif'in Saçı ve Cücelerin Hazineleri. Haddr Sifjar. Loki bir gece, kötülüğünden, Þórr'un karısı Sif uyurken onun altın sarısı saçlarının hepsini keser.",
+  "say": "Sif'in Saçı ve Cücelerin Hazineleri. Haddr Sifjar. Loki bir gece, kötülüğünden, Tor'un karısı Sif uyurken onun altın sarısı saçlarının hepsini keser.",
+  "id": "52cdcbd629"
+ },
+ {
+  "film": "sif",
+  "i": 1,
+  "text": "Þórr öfkeden kudurur ve Loki'yi yakalar; bütün kemiklerini kıracaktır. Loki canını kurtarmak için cücelere Sif'e altından saç yaptıracağına yemin eder.",
+  "say": "Tor öfkeden kudurur ve Loki'yi yakalar; bütün kemiklerini kıracaktır. Loki canını kurtarmak için cücelere Sif'e altından saç yaptıracağına yemin eder.",
+  "id": "f80e8f59ce"
+ },
+ {
+  "film": "sif",
+  "i": 2,
+  "text": "Loki, Ívaldi'nin oğulları denen cücelere gider. Onlar Sif için altından, takılınca gerçek saç gibi büyüyen bir saç döverler. Ayrıca her rüzgârı arkasına alan ve katlanıp cebe sığan gemi Skíðblaðnir'i, hedefini hiç şaşırmayan mızrak Gungnir'i yaparlar.",
+  "say": "Loki, İvaldi'nin oğulları denen cücelere gider. Onlar Sif için altından, takılınca gerçek saç gibi büyüyen bir saç döverler. Ayrıca her rüzgârı arkasına alan ve katlanıp cebe sığan gemi Skidbladnir'i, hedefini hiç şaşırmayan mızrak Gungnir'i yaparlar.",
+  "id": "50ce85cf7d"
+ },
+ {
+  "film": "sif",
+  "i": 3,
+  "text": "Loki bununla yetinmez. Cüce Brokkr'a, kardeşi Eitri bu üç hazine kadar iyi üç şey yapamaz diye başı üzerine bahse girer.",
+  "say": "Loki bununla yetinmez. Cüce Brok'a, kardeşi Eytri bu üç hazine kadar iyi üç şey yapamaz diye başı üzerine bahse girer.",
+  "id": "d2b108340f"
+ },
+ {
+  "film": "sif",
+  "i": 4,
+  "text": "Eitri işe koyulur, Brokkr da körüğü çeker. Loki sinek kılığında Brokkr'u önce elinden, sonra boynundan, en sonda da göz kapağından sokar. Yine de ortaya altın kıllı domuz Gullinbursti, her dokuzuncu gece sekiz yüzük daha damlatan Draupnir ve çekiç Mjǫllnir çıkar. Brokkr bir an körüğü bıraktığı için çekicin sapı biraz kısa kalır.",
+  "say": "Eytri işe koyulur, Brok da körüğü çeker. Loki sinek kılığında Brok'u önce elinden, sonra boynundan, en sonda da göz kapağından sokar. Yine de ortaya altın kıllı domuz Gulinbursti, her dokuzuncu gece sekiz yüzük daha damlatan Draupnir ve çekiç Myölnir çıkar. Brok bir an körüğü bıraktığı için çekicin sapı biraz kısa kalır.",
+  "id": "c619fd2004"
+ },
+ {
+  "film": "sif",
+  "i": 5,
+  "text": "Tanrılar armağanları paylaştırır. Odin Gungnir'i ve Draupnir'i, Freyr Skíðblaðnir'i ve Gullinbursti'yi alır. Sif altın saçına kavuşur, Þórr da Mjǫllnir'i alır. Tanrılar en değerli armağanın, devlere karşı en iyi savunma olan Mjǫllnir olduğuna karar verir.",
+  "say": "Tanrılar armağanları paylaştırır. Odin Gungnir'i ve Draupnir'i, Frey Skidbladnir'i ve Gulinbursti'yi alır. Sif altın saçına kavuşur, Tor da Myölnir'i alır. Tanrılar en değerli armağanın, devlere karşı en iyi savunma olan Myölnir olduğuna karar verir.",
+  "id": "6210a5b119"
+ },
+ {
+  "film": "sif",
+  "i": 6,
+  "text": "Brokkr bahsi kazanmıştır ve Loki'nin başını ister. Loki 'başım senin, ama boynuma dokunma hakkın yok' diye kaçamak yapar. Brokkr da onun başını kesemeyince dudaklarını bir bızla delip diker.",
+  "say": "Brok bahsi kazanmıştır ve Loki'nin başını ister. Loki 'başım senin, ama boynuma dokunma hakkın yok' diye kaçamak yapar. Brok da onun başını kesemeyince dudaklarını bir bızla delip diker.",
+  "id": "1c79ffd211"
+ },
+ {
+  "film": "utgard",
+  "i": 0,
+  "text": "Útgarða-Loki'nin Sarayında. Fǫr Þórs til Útgarða-Loka. Þórr, Loki ile birlikte keçilerinin çektiği arabasıyla doğuya yola çıkar. Akşam bir köylünün evine konuklar; Þórr keçilerini keser, pişirir ve ev halkını yemeğe çağırır. Kemikleri postların üstüne atmalarını söyler, ama köylünün oğlu Þjálfi ilik için bir uyluk kemiğini kırar.",
+  "say": "Utgarda Loki'nin Sarayında. För Tors til Utgarda-Loka. Tor, Loki ile birlikte keçilerinin çektiği arabasıyla doğuya yola çıkar. Akşam bir köylünün evine konuklar; Tor keçilerini keser, pişirir ve ev halkını yemeğe çağırır. Kemikleri postların üstüne atmalarını söyler, ama köylünün oğlu Tyalfi ilik için bir uyluk kemiğini kırar.",
+  "id": "a9776e8f13"
+ },
+ {
+  "film": "utgard",
+  "i": 1,
+  "text": "Sabah Þórr çekicini kaldırıp postları kutsar ve keçiler dirilir. Ama biri arka bacağından topaldır. Þórr öyle öfkelenir ki köylü ailesi korkudan titrer. Bağışlanmak için çocukları Þjálfi ile Röskva'yı ona hizmetkâr olarak verirler.",
+  "say": "Sabah Tor çekicini kaldırıp postları kutsar ve keçiler dirilir. Ama biri arka bacağından topaldır. Tor öyle öfkelenir ki köylü ailesi korkudan titrer. Bağışlanmak için çocukları Tyalfi ile Röskva'yı ona hizmetkâr olarak verirler.",
+  "id": "474e51d549"
+ },
+ {
+  "film": "utgard",
+  "i": 2,
+  "text": "Gece ormanda, kapısı bir yanı boydan boya açık garip bir salonda uyurlar; yan tarafta dar bir oda da vardır. Sabah yakınlarda uyuyan dev Skrýmir'i görürler. Salon onun eldiveni, dar oda da eldivenin başparmağıdır.",
+  "say": "Gece ormanda, kapısı bir yanı boydan boya açık garip bir salonda uyurlar; yan tarafta dar bir oda da vardır. Sabah yakınlarda uyuyan dev Skrimir'i görürler. Salon onun eldiveni, dar oda da eldivenin başparmağıdır.",
+  "id": "a6ab5933b0"
+ },
+ {
+  "film": "utgard",
+  "i": 3,
+  "text": "Gece Skrýmir horlayınca Þórr çekicini onun başına indirir. Dev uyanıp başına bir yaprak mı düştü diye sorar. İkinci darbede meşe palamudu, üçüncüde dallardan pislik düştüğünü sanır.",
+  "say": "Gece Skrimir horlayınca Tor çekicini onun başına indirir. Dev uyanıp başına bir yaprak mı düştü diye sorar. İkinci darbede meşe palamudu, üçüncüde dallardan pislik düştüğünü sanır.",
+  "id": "743a70fa46"
+ },
+ {
+  "film": "utgard",
+  "i": 4,
+  "text": "Sonunda dev kenti Útgarðr'a varırlar. Kral Útgarða-Loki onları küçümseyerek karşılar ve her birinin hangi ustalıkla övündüğünü sorar.",
+  "say": "Sonunda dev kenti Utgard'a varırlar. Kral Utgarda Loki onları küçümseyerek karşılar ve her birinin hangi ustalıkla övündüğünü sorar.",
+  "id": "83b15f32b2"
+ },
+ {
+  "film": "utgard",
+  "i": 5,
+  "text": "Loki, kimsenin onun kadar hızlı yiyemeyeceğini söyler. Uzun bir teknenin iki ucundan Logi ile yemeye başlarlar ve ortada buluşurlar. Loki etin hepsini yemiştir, ama Logi eti, kemikleri ve tekneyi de yemiştir.",
+  "say": "Loki, kimsenin onun kadar hızlı yiyemeyeceğini söyler. Uzun bir teknenin iki ucundan Logi ile yemeye başlarlar ve ortada buluşurlar. Loki etin hepsini yemiştir, ama Logi eti, kemikleri ve tekneyi de yemiştir.",
+  "id": "8eb9d7b9e0"
+ },
+ {
+  "film": "utgard",
+  "i": 6,
+  "text": "Þjálfi koşuda Hugi adlı bir oğlanla yarışır. Üç kez koşarlar; Hugi her seferinde, Þjálfi yolun yarısına bile gelmeden varış yerine ulaşmıştır.",
+  "say": "Tyalfi koşuda Hugi adlı bir oğlanla yarışır. Üç kez koşarlar; Hugi her seferinde, Tyalfi yolun yarısına bile gelmeden varış yerine ulaşmıştır.",
+  "id": "119dfdb92d"
+ },
+ {
+  "film": "utgard",
+  "i": 7,
+  "text": "Þórr içkide yarışmak ister. Kral ona, iyi içenlerin tek yudumda bitirdiği bir boynuz verir. Þórr üç uzun yudum alır, ama boynuzun dibi ancak biraz görünür.",
+  "say": "Tor içkide yarışmak ister. Kral ona, iyi içenlerin tek yudumda bitirdiği bir boynuz verir. Tor üç uzun yudum alır, ama boynuzun dibi ancak biraz görünür.",
+  "id": "f338d46ce6"
+ },
+ {
+  "film": "utgard",
+  "i": 8,
+  "text": "Sonra Þórr'dan kralın gri kedisini kaldırması istenir. Þórr bütün gücüyle çeker, ama kedinin ancak bir patisi yerden kalkar. Kral bu kez onu yaşlı sütannesi Elli ile güreştirir. Kadın ne kadar sıkıştırılırsa o kadar sağlam durur ve sonunda Þórr bir dizinin üstüne düşer.",
+  "say": "Sonra Tor'dan kralın gri kedisini kaldırması istenir. Tor bütün gücüyle çeker, ama kedinin ancak bir patisi yerden kalkar. Kral bu kez onu yaşlı sütannesi Elli ile güreştirir. Kadın ne kadar sıkıştırılırsa o kadar sağlam durur ve sonunda Tor bir dizinin üstüne düşer.",
+  "id": "6b8ed67984"
+ },
+ {
+  "film": "utgard",
+  "i": 9,
+  "text": "Sabah kral onları kentin dışına uğurlar ve gerçeği açıklar. Skrýmir kendisiydi; darbeler aradaki dağa inmiş ve üç vadi açmıştı. Logi orman yangını, Hugi düşüncenin kendisiydi. Boynuzun ucu denizdeydi; gelgit o yüzden olur. Kedi Midgard Yılanı'ydı, yaşlı kadın ise yaşlılık; yaşlılığı kimse yenemez. Þórr çekicini kaldırınca kral da kent de yok olur.",
+  "say": "Sabah kral onları kentin dışına uğurlar ve gerçeği açıklar. Skrimir kendisiydi; darbeler aradaki dağa inmiş ve üç vadi açmıştı. Logi orman yangını, Hugi düşüncenin kendisiydi. Boynuzun ucu denizdeydi; gelgit o yüzden olur. Kedi Midgard Yılanı'ydı, yaşlı kadın ise yaşlılık; yaşlılığı kimse yenemez. Tor çekicini kaldırınca kral da kent de yok olur.",
+  "id": "236fc3822c"
+ },
+ {
+  "film": "thrym",
+  "i": 0,
+  "text": "Þrymskviða: Gelin Kılığında Þórr. Þrymskviða. Þórr bir sabah uyandığında çekici Mjǫllnir'in yerinde olmadığını görür. Öfkeden sakalı titrer, saçı sarsılır; el yordamıyla çevresini arar.",
+  "say": "Trymskvida: Gelin Kılığında Tor. Trymskvida. Tor bir sabah uyandığında çekici Myölnir'in yerinde olmadığını görür. Öfkeden sakalı titrer, saçı sarsılır; el yordamıyla çevresini arar.",
+  "id": "dddb2c4680"
+ },
+ {
+  "film": "thrym",
+  "i": 1,
+  "text": "Loki, Freyja'dan şahin postunu ödünç alır. Postun kanatları hışırdayarak Ásgarðr'dan uçar ve devler diyarına gider.",
+  "say": "Loki, Freya'dan şahin postunu ödünç alır. Postun kanatları hışırdayarak Asgard'dan uçar ve devler diyarına gider.",
+  "id": "7d5860a2e9"
+ },
+ {
+  "film": "thrym",
+  "i": 2,
+  "text": "Devlerin kralı Þrymr bir höyüğün üstünde oturmuş, köpeklerine altın tasma örmektedir. Çekici kendisinin aldığını, sekiz fersah toprağın altına gömdüğünü söyler. Freyja'yı ona gelin getirmedikçe kimse onu geri alamayacaktır.",
+  "say": "Devlerin kralı Trim bir höyüğün üstünde oturmuş, köpeklerine altın tasma örmektedir. Çekici kendisinin aldığını, sekiz fersah toprağın altına gömdüğünü söyler. Freya'yı ona gelin getirmedikçe kimse onu geri alamayacaktır.",
+  "id": "0fb7185091"
+ },
+ {
+  "film": "thrym",
+  "i": 3,
+  "text": "Loki haberi getirince Freyja öyle öfkelenir ki bütün Æsir salonu sarsılır ve büyük Brísingamen gerdanlığı kopar.",
+  "say": "Loki haberi getirince Freya öyle öfkelenir ki bütün Esir salonu sarsılır ve büyük Brisingamen gerdanlığı kopar.",
+  "id": "652d7eb348"
+ },
+ {
+  "film": "thrym",
+  "i": 4,
+  "text": "Heimdallr bir plan önerir: Þórr'a gelin duvağı ve Brísingamen gerdanlığı takılacak, Freyja kılığına girecektir. Þórr, Æsir'in ona kadınsı diyeceğini söyleyerek itiraz eder; ama Loki, çekici olmazsa devlerin Ásgarðr'a yerleşeceğini hatırlatır ve nedimesi olmayı kabul eder.",
+  "say": "Heymdal bir plan önerir: Tor'a gelin duvağı ve Brisingamen gerdanlığı takılacak, Freya kılığına girecektir. Tor, Esir'in ona kadınsı diyeceğini söyleyerek itiraz eder; ama Loki, çekici olmazsa devlerin Asgard'a yerleşeceğini hatırlatır ve nedimesi olmayı kabul eder.",
+  "id": "85317250d2"
+ },
+ {
+  "film": "thrym",
+  "i": 5,
+  "text": "Akşam düğün şöleni başlar. 'Gelin' tek başına bir öküzü, sekiz somonu ve kadınlar için hazırlanan bütün tatlıları yer, üstüne üç fıçı mey içer. Þrymr şaşkınlığını gizleyemez; Loki ise hemen bir bahane bulur.",
+  "say": "Akşam düğün şöleni başlar. 'Gelin' tek başına bir öküzü, sekiz somonu ve kadınlar için hazırlanan bütün tatlıları yer, üstüne üç fıçı mey içer. Trim şaşkınlığını gizleyemez; Loki ise hemen bir bahane bulur.",
+  "id": "0d0cd58b1b"
+ },
+ {
+  "film": "thrym",
+  "i": 6,
+  "text": "Þrymr gelini öpmek için duvağın altına bakar ve geri sıçrar: gelinin gözleri ateş gibi yanmaktadır. Loki yine yanıt verir: Freyja düğün özleminden sekiz gecedir uyumamıştır.",
+  "say": "Trim gelini öpmek için duvağın altına bakar ve geri sıçrar: gelinin gözleri ateş gibi yanmaktadır. Loki yine yanıt verir: Freya düğün özleminden sekiz gecedir uyumamıştır.",
+  "id": "e9d7e7922d"
+ },
+ {
+  "film": "thrym",
+  "i": 7,
+  "text": "Þrymr gelini kutsamak için çekicin getirilip kucağına konmasını buyurur. Mjǫllnir'i görünce Þórr'un yüreği güler. Çekici kavrar, önce Þrymr'ı, sonra bütün dev soyunu yere serer. Böylece Odin'in oğlu çekicine yeniden kavuşur.",
+  "say": "Trim gelini kutsamak için çekicin getirilip kucağına konmasını buyurur. Myölnir'i görünce Tor'un yüreği güler. Çekici kavrar, önce Trim'i, sonra bütün dev soyunu yere serer. Böylece Odin'in oğlu çekicine yeniden kavuşur.",
+  "id": "4710aea22c"
+ },
+ {
   "film": "fenrir_bound",
   "i": 0,
   "text": "Fenrir'in Bağlanması. Fenrir bundinn. Loki'nin dev kadın Angrboða'dan üç çocuğu olur: Hel, Jǫrmungandr ve kurt Fenrir. Kehanetler bu üçünden tanrılara büyük felaket geleceğini söyler. Odin yılanı denize, Hel'i ölüler diyarına atar; Fenrir'i ise Ásgarðr'da büyütürler.",

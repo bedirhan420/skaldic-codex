@@ -32,7 +32,7 @@ SC.characters = [
     sources: ["Þrymskviða", "Hymiskviða", "Hárbarðsljóð", "Gylfaginning", "Skáldskaparmál"],
     bio: "Odin ile dev kadın Jörð'ün oğlu; çekici Mjǫllnir, güç kuşağı Megingjǫrð ve demir eldivenleri Járngreipr ile Midgard'ı jötnar'a karşı korur. Keçileri Tanngnjóstr ve Tanngrisnir'in çektiği arabasıyla gök gürültüsünü yaratır. Hymir ile balığa çıkıp Jörmungandr'ı oltaya takar; Ragnarök'te yılanı öldürür, ardından dokuz adım atıp zehrinden ölür.",
     analysis: "Viking Çağı'nda en yaygın tapınılan tanrıdır: İzlanda'daki kişi adlarının önemli kısmı Þór- ile başlar (Þórsteinn, Þórgerðr), Mjǫllnir kolyeleri Danimarka'dan Rusya'ya kadar mezarlarda bulunur. Hristiyanlığa geçiş döneminde haç kolyelerine rakip bir kimlik simgesi olarak taşındığı düşünülür.",
-    links: [{ t: "lib", id: "edda", sec: "thrymskvida" }, { t: "tree", id: "cosmo", node: "thor" }, { t: "event", id: "ragnarok" }, { t: "realm", id: "asgard" }]
+    links: [{ t: "event", id: "thrym" }, { t: "event", id: "utgard" }, { t: "event", id: "sif" }, { t: "lib", id: "edda", sec: "thrymskvida" }, { t: "tree", id: "cosmo", node: "thor" }, { t: "event", id: "ragnarok" }, { t: "realm", id: "asgard" }]
   },
   {
     id: "loki", group: "myth", name: "Loki", on: "Loki / Loptr", cat: "Jötnar", status: "Jötunn kökenli Áss",
@@ -47,7 +47,7 @@ SC.characters = [
     sources: ["Lokasenna", "Þrymskviða", "Baldrs draumar", "Gylfaginning", "Skáldskaparmál"],
     bio: "Jötunn Fárbauti ile Laufey'in oğlu; Odin'le kan kardeşliği sayesinde Æsir arasında yaşar. Tanrılara hazinelerini (Mjǫllnir, Draupnir, Skíðblaðnir) kazandıran da, Baldr'ın ölümüne yol açan da odur. Angrboða'dan Fenrir, Jörmungandr ve Hel doğar; kısrak kılığında Sleipnir'i doğurur. Baldr cinayetinden sonra oğlu Narfi'nin bağırsaklarıyla bir kayaya bağlanır, Skaði başının üstüne zehir damlatan bir yılan asar.",
     analysis: "Loki'ye adanmış bir kült, yer adı ya da kişi adı neredeyse hiç bulunmaz; bu, onun tapınılan bir tanrıdan çok anlatı içi bir 'düzenbaz' (trickster) olduğunu düşündürür. Snorri'nin Loki tasvirinde Hristiyan Şeytan figürünün etkisi tartışılır, ancak Lokasenna gibi eski şiirler de onun yıkıcı rolünü zaten içerir.",
-    links: [{ t: "lib", id: "edda", sec: "lokasenna" }, { t: "tree", id: "cosmo", node: "loki" }, { t: "event", id: "baldr" }, { t: "event", id: "loki_bound" }]
+    links: [{ t: "event", id: "sif" }, { t: "event", id: "thrym" }, { t: "event", id: "utgard" }, { t: "lib", id: "edda", sec: "lokasenna" }, { t: "tree", id: "cosmo", node: "loki" }, { t: "event", id: "baldr" }, { t: "event", id: "loki_bound" }]
   },
   {
     id: "freyja", group: "myth", name: "Freyja", on: "Freyja", cat: "Vanir", status: "Tanrıça",
@@ -62,7 +62,7 @@ SC.characters = [
     sources: ["Grímnismál 14", "Þrymskviða", "Hyndluljóð", "Gylfaginning", "Ynglinga saga"],
     bio: "Njörðr'ün kızı, Freyr'in ikiz kardeşi. Savaşta ölenlerin yarısını Fólkvangr'daki salonu Sessrúmnir'e alır; diğer yarısı Odin'e gider (Grímnismál 14). Kedilerin çektiği arabası, Brísingamen gerdanlığı ve şahin tüyü pelerini vardır. Kaybolan kocası Óðr'u ararken döktüğü gözyaşları altına dönüşür. Ynglinga saga'ya göre Æsir'e seiðr büyüsünü o öğretmiştir.",
     analysis: "Adı basitçe 'Hanım' anlamına gelir (Freyr = 'Efendi'); bu yüzden asıl adını gizleyen bir unvan olabileceği öne sürülür. Frigg ile ortak bir Germen tanrıçasının iki ayrı dala ayrılmış biçimleri olup olmadıkları akademide hâlâ tartışılıyor.",
-    links: [{ t: "lib", id: "edda", sec: "baldrs" }, { t: "tree", id: "cosmo", node: "freyja" }, { t: "event", id: "vanir_war" }, { t: "realm", id: "vanaheim" }]
+    links: [{ t: "event", id: "thrym" }, { t: "lib", id: "edda", sec: "baldrs" }, { t: "tree", id: "cosmo", node: "freyja" }, { t: "event", id: "vanir_war" }, { t: "realm", id: "vanaheim" }]
   },
   {
     id: "freyr", group: "myth", name: "Freyr", on: "Freyr / Yngvi", cat: "Vanir", status: "Tanrı",
@@ -90,7 +90,7 @@ SC.characters = [
     sources: ["Vafþrúðnismál 38–39", "Grímnismál 16", "Gylfaginning 23", "Ynglinga saga"],
     bio: "Rüzgârı, denizi ve balıkçılığı yönetir; Nóatún ('Gemiler Avlusu') adlı salonda yaşar. Æsir-Vanir Savaşı'nın sonunda çocuklarıyla birlikte rehine olarak Asgard'a gönderilir. Thjazi'nin kızı Skaði tanrılardan tazminat olarak bir koca seçerken yalnızca ayaklarına bakar ve Njörðr'ü seçer; evlilik dağ ile deniz arasında bölünüp yürümez.",
     analysis: "Tacitus'un Germania'sında (40) anlattığı tanrıça Nerthus ile dilbilimsel olarak aynı köke (*Nerþuz) gider. Cinsiyet farkı, kökende bir kardeş-çift tanrı ya da zamanla dönüşen bir kült olasılığını akla getirir.",
-    links: [{ t: "tree", id: "cosmo", node: "njordr" }, { t: "event", id: "vanir_war" }]
+    links: [{ t: "event", id: "skadi" }, { t: "tree", id: "cosmo", node: "njordr" }, { t: "event", id: "vanir_war" }]
   },
   {
     id: "frigg", group: "myth", name: "Frigg", on: "Frigg", cat: "Æsir", status: "Tanrıça",
@@ -216,7 +216,7 @@ SC.characters = [
     sources: ["Grímnismál 11", "Lokasenna 49–52", "Skáldskaparmál 1", "Gylfaginning 23"],
     bio: "Babası Thjazi tanrılar tarafından öldürülünce zırhını giyip Asgard'a intikam almaya gelir. Tanrılar ona tazminat olarak bir koca seçme hakkı ve onu güldürme sözü verir; Loki, bir keçiyle kendi cinsel organını bağlayıp çekişerek onu güldürür. Njörðr'ü seçer ama ne dağ Þrymheimr'de ne deniz Nóatún'da birlikte yaşayabilirler. Loki'nin cezasında zehirli yılanı o asar.",
     analysis: "İskandinavya'nın adı (Scandinavia < *Skaðin-awjō) ile ilişkilendirilmiştir; bu etimoloji tartışmalıdır. Yay ve kayakla avcılığı, Sámi kültürüyle temasın izleri olarak yorumlanır.",
-    links: [{ t: "tree", id: "cosmo", node: "skadi" }, { t: "event", id: "loki_bound" }, { t: "realm", id: "jotunheim" }]
+    links: [{ t: "event", id: "skadi" }, { t: "tree", id: "cosmo", node: "skadi" }, { t: "event", id: "loki_bound" }, { t: "realm", id: "jotunheim" }]
   },
   {
     id: "surtr", group: "myth", name: "Surtr", on: "Surtr", cat: "Jötnar", status: "Ateş devi",
@@ -242,7 +242,7 @@ SC.characters = [
     sources: ["Skáldskaparmál 35 (Snorri)"],
     bio: "Loki, Sif'in saçını kestikten sonra Ívaldi'nin oğullarına altın saç, Skíðblaðnir ve mızrak Gungnir'i yaptırır; ardından başına bahse girerek Brokkr ile Eitri'ye daha iyisini yapamayacaklarını söyler. Kardeşler Gullinborsti'yi, her dokuzuncu gece sekiz eşini damlatan Draupnir yüzüğünü ve Mjǫllnir'i yapar. Loki sinek kılığında Brokkr'u sokar; bu yüzden çekicin sapı kısa kalır. Bahsi kazanan Brokkr, Loki'nin dudaklarını diker.",
     analysis: "Cüce demircilik anlatıları, metal işçiliğinin toplumdaki büyülü statüsünü yansıtır. Eitri yerine 'Sindri' adı yalnızca bazı el yazmalarında geçer; Snorri'nin Codex Regius ve Codex Upsaliensis nüshaları farklılık gösterir.",
-    links: [{ t: "realm", id: "svartalfheim" }]
+    links: [{ t: "event", id: "sif" }, { t: "realm", id: "svartalfheim" }]
   },
   {
     id: "andvari", group: "myth", name: "Andvari", on: "Andvari", cat: "Dvergar", status: "Cüce",

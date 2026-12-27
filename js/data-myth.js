@@ -2010,35 +2010,63 @@ SC.events = [
     chars: ["odin"]
   },
   {
-    id: "fenrir_bound", n: 6, title: "Fenrir'in Bağlanması", on: "Fenrir bundinn",
+    id: "skadi", n: 6, title: "Skaði'nin Evliliği", on: "Skaði ok Njǫrðr",
+    phase: "Tanrıların çağı", src: "Gylfaginning 23 (G23); Skáldskaparmál 1 (G56); Grímnismál 11",
+    text: "Dev Þjazi, Æsir tarafından öldürülünce kızı Skaði miğfer ve zırh kuşanıp silahlarıyla Asgard'a gelir ve öç ister. Tanrılar uzlaşma önerir: Skaði içlerinden birini koca olarak seçebilecektir, ama yalnızca ayaklarına bakarak. Skaði en güzel ayakları Baldr'ınki sanarak seçer; seçtiği deniz tanrısı Njörðr çıkar. Uzlaşmanın bir koşulu da onu güldürmektir: Loki bir keçiyle ip çekişerek bunu başarır. Odin, Þjazi'nin gözlerini göğe atıp iki yıldıza çevirir. Evlilik mutsuz geçer: Njörðr dağlardaki Þrymheimr'da kurt ulumalarından, Skaði denizdeki Nóatún'da martı çığlıklarından uyuyamaz. Sonunda ayrılırlar; Skaði kayaklarıyla dağlara döner ve yayıyla avlanır.",
+    quote: { on: "Þrymheimr heitir inn sétti, er Þjazi bjó, sá inn ámátki jǫtunn; en nú Skaði byggvir, skír brúðr goða, fornar tóptir fǫður.", tr: "Altıncısının adı Þrymheimr'dır; orada o çok güçlü dev Þjazi otururdu. Şimdi tanrıların parlak gelini Skaði, babasının eski yurdunda yaşar.", ref: "Grímnismál 11" },
+    chars: ["skadi", "njordr", "loki", "odin"]
+  },
+  {
+    id: "sif", n: 7, title: "Sif'in Saçı ve Cücelerin Hazineleri", on: "Haddr Sifjar",
+    phase: "Tanrıların çağı", src: "Skáldskaparmál 35 (G33)",
+    text: "Loki bir gece, kötülüğünden, Þórr'un karısı Sif'in bütün saçını keser. Öfkelenen Þórr onu yakalayınca Loki, cücelere Sif için altından saç yaptırmaya yemin eder. Ívaldi'nin oğulları altın saçı, katlanıp cebe sığan gemi Skíðblaðnir'i ve mızrak Gungnir'i yapar. Loki bununla yetinmez: cüce Brokkr'a, kardeşi Eitri bunlardan daha iyilerini yapamaz diye başı üzerine bahse girer. Eitri çalışırken Loki sinek kılığında Brokkr'u sokar, ama cüceler altın kıllı domuz Gullinbursti'yi, her dokuzuncu gecede sekiz yüzük daha damlatan Draupnir'i ve sapı biraz kısa kalan çekiç Mjöllnir'i yapar. Tanrılar en değerli armağanın Mjöllnir olduğuna karar verir. Brokkr Loki'nin başını ister; Loki 'başım senin ama boynum değil' diye kaçamak yapınca Brokkr onun dudaklarını diker.",
+    quote: { on: "Loki Laufeyjarson hafði þat gört til lævísi at klippa hár allt af Sif.", tr: "Laufey oğlu Loki, kötülüğünden Sif'in bütün saçını kesmişti.", ref: "Skáldskaparmál 35" },
+    chars: ["thor", "loki", "brokkr", "odin", "freyr"]
+  },
+  {
+    id: "utgard", n: 8, title: "Útgarða-Loki'nin Sarayında", on: "Fǫr Þórs til Útgarða-Loka",
+    phase: "Tanrıların çağı", src: "Gylfaginning 44–47 (G43–46); Lokasenna 60; Hárbarðsljóð 26",
+    text: "Þórr, Loki ile birlikte keçilerinin çektiği arabasıyla doğuya yola çıkar. Bir köylünün evinde keçileri kesip pişirir; köylünün oğlu Þjálfi ilik için bir kemiği kırar. Sabah Þórr keçileri Mjöllnir ile diriltince biri topal kalır; ceza olarak Þjálfi ile kız kardeşi Röskva onun hizmetkârı olur. Ormanda geceyi, sonradan dev Skrýmir'in eldiveni olduğu anlaşılan bir salonda geçirirler. Þórr uyuyan devin başına üç kez çekiç indirir, ama dev her seferinde üzerine yaprak ya da meşe palamudu düştüğünü sanır. Útgarðr'da kral Útgarða-Loki onları yarışmalara sokar: Loki yemek yarışında Logi'ye, Þjálfi koşuda Hugi'ye yenilir. Þórr bir boynuzu üç yudumda bitiremez, bir kediyi ancak bir patisinden kaldırabilir ve yaşlı bir kadınla güreşte dizinin üstüne düşer. Sabah kral gerçeği açıklar: hepsi bir göz boyamasıydı. Logi orman yangını, Hugi düşüncenin kendisi, boynuzun ucu denizdi, kedi Midgard Yılanı, yaşlı kadın ise yaşlılığın ta kendisiydi. Þórr çekicini kaldırdığında kral da sarayı da yok olur.",
+    quote: { on: "Austrfǫrum þínum skaltu aldregi segja seggjum frá, sízt í hanzka þumlungi hnúkðir þú, einheri, ok þóttiska þú þá Þórr vera!", tr: "Doğu yolculuklarını kimseye anlatmasan iyi edersin: eşsiz savaşçı, o zaman bir eldivenin başparmağına sinmiştin ve hiç de Þórr'a benzemiyordun!", ref: "Lokasenna 60" },
+    chars: ["thor", "loki"]
+  },
+  {
+    id: "thrym", n: 9, title: "Þrymskviða: Gelin Kılığında Þórr", on: "Þrymskviða",
+    phase: "Tanrıların çağı", src: "Þrymskviða 1–32",
+    text: "Þórr bir sabah uyandığında çekici Mjöllnir'in kaybolduğunu görür. Loki, Freyja'nın şahin postunu ödünç alıp Jötunheim'a uçar. Devlerin kralı Þrymr çekici sekiz fersah toprağın altına gömdüğünü, ancak Freyja'yı gelin olarak alırsa geri vereceğini söyler. Freyja öyle öfkelenir ki Brísingamen gerdanlığı kopar. Heimdallr bir plan önerir: Þórr gelin duvağı ve gerdanlıkla Freyja kılığına girecek, Loki de nedimesi olacaktır. Düğün şöleninde 'gelin' bir öküz, sekiz somon ve üç fıçı mey yiyip içer. Loki her seferinde bahane bulur: Freyja düğün özleminden sekiz gecedir yememiş, uyumamıştır. Sonunda Þrymr gelini kutsamak için çekici getirtip kucağına koyar. Þórr Mjöllnir'i kavrar ve Þrymr'ı da bütün soyunu da öldürür.",
+    quote: { on: "Reiðr var þá Vingþórr, er hann vaknaði ok sins hamars um saknaði; skegg nam at hrista, skǫr nam at dýja, réð Jarðar burr um at þreifask.", tr: "Öfkelendi Vingþórr uyandığında ve çekicini bulamadığında; sakalı titredi, saçı sarsıldı, Jǫrð'ün oğlu el yordamıyla çevresini aradı.", ref: "Þrymskviða 1" },
+    chars: ["thor", "loki", "freyja", "heimdallr"]
+  },
+  {
+    id: "fenrir_bound", n: 10, title: "Fenrir'in Bağlanması", on: "Fenrir bundinn",
     phase: "Tanrıların çağı", src: "Gylfaginning 34; Lokasenna 38–39",
     text: "Kehanetler Loki'nin çocuklarının tanrılara felaket getireceğini söyleyince Odin, Jörmungandr'ı denize, Hel'i Niflheim'a atar; Fenrir'i ise Asgard'da büyütürler. Læðingr ve Drómi zincirlerini kıran kurt için Svartalfheim'daki cüceler Gleipnir'i yapar. Fenrir, Lyngvi adasındaki Ámsvartnir gölünde bağlanmaya ancak bir tanrı elini ağzına koyarsa razı olur. Tyr elini verir; kurt bağlandığında tanrılar güler, Tyr hariç.",
     quote: null,
     chars: ["fenrir", "tyr", "odin", "loki"]
   },
   {
-    id: "baldr", n: 7, title: "Baldr'ın Ölümü", on: "Baldrs dauði",
+    id: "baldr", n: 11, title: "Baldr'ın Ölümü", on: "Baldrs dauði",
     phase: "Felaketin başlangıcı", src: "Baldrs draumar; Völuspá 31–35; Gylfaginning 49",
     text: "Baldr ölümünü haber veren kâbuslar görür. Odin Sleipnir'e binip Hel'e iner ve ölü bir vǫlva'yı uyandırarak Baldr'ın kardeşi Höðr tarafından öldürüleceğini öğrenir. Frigg her şeyden yemin alır ama ökseotunu atlar. Loki, kadın kılığında bunu öğrenir, ökseotundan bir ok yapıp kör Höðr'e verir. Baldr düşer. Gemisi Hringhorni'de yakılırken karısı Nanna kederden ölür. Hermóðr dokuz gece Hel'e at sürer; Hel, dünyadaki her şey ağlarsa Baldr'ı bırakacağını söyler. Yalnızca Þǫkk ağlamaz.",
     quote: { on: "Ek sá Baldri, blóðgom tívur, Óðins barni, ørlǫg fólgin.", tr: "Baldr için gördüm, kanlı kurban için, Odin'in çocuğu için, gizli kaderi.", ref: "Völuspá 31" },
     chars: ["baldr", "loki", "frigg", "odin", "hel"]
   },
   {
-    id: "loki_bound", n: 8, title: "Lokasenna ve Loki'nin Cezalandırılması", on: "Loki bundinn",
+    id: "loki_bound", n: 12, title: "Lokasenna ve Loki'nin Cezalandırılması", on: "Loki bundinn",
     phase: "Felaketin başlangıcı", src: "Lokasenna (nesir sonu); Völuspá 35; Gylfaginning 50",
     text: "Deniz tanrısı Ægir'in şölenine davetsiz gelen Loki, tüm tanrılara sırayla hakaret eder (senna) ve sonunda Baldr'ın ölümünden sorumlu olduğunu itiraf eder. Somon balığı kılığında Fránangr şelalesine saklanır ama kendi icadı olan ağ ile yakalanır. Tanrılar oğlu Váli'yi kurda dönüştürür; Váli kardeşi Narfi'yi parçalar ve bağırsakları Loki'yi üç kayaya bağlamakta kullanılır. Skaði başının üstüne zehir damlatan bir yılan asar. Karısı Sigyn bir çanakla zehri tutar; çanak dolup boşaltılırken damlayan zehir Loki'yi kıvrandırır — insanlar buna deprem der.",
     quote: { on: "Hapt sá hon liggja und hvera lundi, lægjarns líki Loka áþekkjan.", tr: "Kaynar suların korusunun altında yatan bir tutsak gördü, kötülük seven Loki'ye benzeyen bir beden.", ref: "Völuspá 35" },
     chars: ["loki", "skadi"]
   },
   {
-    id: "fimbul", n: 9, title: "Fimbulvetr — Büyük Kış", on: "Fimbulvetr",
+    id: "fimbul", n: 13, title: "Fimbulvetr — Büyük Kış", on: "Fimbulvetr",
     phase: "Ragnarök", src: "Vafþrúðnismál 44–45; Gylfaginning 51; Völuspá 45",
     text: "Ragnarök'ün habercisi, arada yaz olmadan art arda gelen üç kıştır. Kar her yönden yağar, don sert, rüzgâr keskindir, güneşin hiçbir faydası olmaz. Bundan önce üç yıl boyunca dünyayı büyük savaşlar kaplar: kardeşler birbirini öldürür, akrabalık bağları çözülür. Vafþrúðnismál'e göre Hoddmímir korusunda saklanan Líf ve Lífþrasir bu kışı atlatacaktır.",
     quote: { on: "Brœðr munu berjask ok at bǫnum verðask; skeggǫld, skalmǫld, skildir ro klofnir, vindǫld, vargǫld, áðr verǫld steypisk.", tr: "Kardeşler dövüşecek, birbirinin katili olacak; balta çağı, kılıç çağı, kalkanlar yarılmış; rüzgâr çağı, kurt çağı — dünya çökmeden önce.", ref: "Völuspá 45" },
     chars: []
   },
   {
-    id: "ragnarok", n: 10, title: "Ragnarök — Tanrıların Kaderi", on: "Ragnarǫk / ragna rǫk",
+    id: "ragnarok", n: 14, title: "Ragnarök — Tanrıların Kaderi", on: "Ragnarǫk / ragna rǫk",
     phase: "Ragnarök", src: "Völuspá 44–58; Vafþrúðnismál 46–53; Gylfaginning 51",
     text: "Völuspá kehanetine göre son savaş adım adım ilerler. Aşağıdaki akışı adım adım izleyebilirsin.",
     quote: { on: "Sól tér sortna, sígr fold í mar, hverfa af himni heiðar stjǫrnur.", tr: "Güneş kararmaya başlar, toprak denize gömülür, parlak yıldızlar gökten kaybolur.", ref: "Völuspá 57" },
@@ -2056,7 +2084,7 @@ SC.events = [
     ]
   },
   {
-    id: "rebirth", n: 11, title: "Yeni Dünya: Gimlé", on: "Jǫrð ór ægi iðjagrœna",
+    id: "rebirth", n: 15, title: "Yeni Dünya: Gimlé", on: "Jǫrð ór ægi iðjagrœna",
     phase: "Yeniden doğuş", src: "Völuspá 59–66; Vafþrúðnismál 45–51; Gylfaginning 53",
     text: "Völva, dünyanın ikinci kez denizden yükseldiğini, şelalelerin aktığını, kartalın dağlardan balık avladığını görür. Æsir Iðavǫllr'de buluşup Midgard Yılanı'nı ve eski rünleri hatırlar; çimenlerde eski çağın altın satranç taşlarını (gullnar tǫflur) bulurlar. Ekilmeden tarlalar ürün verir. Gimlé adlı altın çatılı salonda erdemli insanlar sonsuza dek yaşar. Son kıtada ise Níðhöggr kanatlarında cesetler taşıyarak uçar — gölge tamamen kaybolmaz.",
     quote: { on: "Sér hon upp koma ǫðru sinni jǫrð ór ægi iðjagrœna.", tr: "Görüyor ikinci kez yükseldiğini toprağın denizden, yemyeşil.", ref: "Völuspá 59" },
